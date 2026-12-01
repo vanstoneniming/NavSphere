@@ -5,20 +5,66 @@
       "name": "云栈成长手册",
       "url": "https://yun.tihe.cc",
       "domain": "yun.tihe.cc",
-      "summary": "记录学生成长轨迹的校本平台，Web 端与小程序端数据打通，班主任日常记录、阶段汇总一处完成。",
-      "highlights": ["成长记录", "小程序端", "班级汇总"],
-      "platforms": ["Web", "微信小程序"],
+      "summary": "覆盖学校、年级、班级到学生的层级管理。课堂激励、座位编排、学生分组与成绩分析在同一套系统里完成，网页端与同名微信小程序共用一份数据。",
+      "highlights": [
+        "座位分组",
+        "课堂激励",
+        "成绩分析"
+      ],
+      "platforms": [
+        "Web",
+        "微信小程序"
+      ],
       "status": "online",
-      "accent": "teal"
+      "accent": "teal",
+      "tools": [
+        {
+          "name": "文档处理",
+          "path": "/doc-tools",
+          "desc": "docx 课堂排版修复、几何符号规范化、公式字体替换，多文件本地处理"
+        },
+        {
+          "name": "文转语音",
+          "path": "/text-to-speech",
+          "desc": "把讲义或课文转成朗读音频"
+        },
+        {
+          "name": "证件照片",
+          "path": "/id-photo",
+          "desc": "学生证件照批量裁切与底色替换"
+        },
+        {
+          "name": "字幕校对",
+          "path": "/subtitle-calibrate",
+          "desc": "课例视频字幕逐句校对与时间轴微调"
+        },
+        {
+          "name": "番茄计时",
+          "path": "/pomodoro-timer",
+          "desc": "课堂或自习用的可视化倒计时"
+        },
+        {
+          "name": "音乐创作",
+          "path": "/music-compose",
+          "desc": "生成课堂活动配乐与节奏素材"
+        }
+      ]
     },
     {
       "id": "zhixue-tiku",
       "name": "智学题库",
       "url": "https://ti.video",
       "domain": "ti.video",
-      "summary": "中学多学科试题与试卷资源库，微信小程序「智教云栈」承担在线答题与作业布置，老师发题、学生作答、自动汇总。",
-      "highlights": ["在线答题", "作业布置", "试题检索"],
-      "platforms": ["Web", "微信小程序"],
+      "summary": "中高考统考试题管理与学习平台。按年份、学期、学科、区县归档资源，支持试卷分割加工、组卷、知识点关联与在线答题；小程序端承载刷题与测验，错题自动归集。",
+      "highlights": [
+        "试卷加工",
+        "知识点关联",
+        "在线答题"
+      ],
+      "platforms": [
+        "Web",
+        "微信小程序"
+      ],
       "status": "online",
       "accent": "indigo"
     },
@@ -27,9 +73,15 @@
       "name": "极简成绩统计",
       "url": "https://count.mingzi.net",
       "domain": "count.mingzi.net",
-      "summary": "成绩录入后即刻生成一分两率、班级对比与学生个人成绩条，减少手动排版的重复劳动。",
-      "highlights": ["一分两率", "成绩小条", "班级对比"],
-      "platforms": ["Web"],
+      "summary": "七大统计模块覆盖专业统计、快捷统计、汇总、质量分析、智能排名、选考排名与综合统计；配成绩小条批量导出和名次推算，粘贴成绩即可出分数段、优秀率、及格率与平均分。",
+      "highlights": [
+        "七大模块",
+        "成绩小条",
+        "质量分析"
+      ],
+      "platforms": [
+        "Web"
+      ],
       "status": "online",
       "accent": "amber"
     },
@@ -38,9 +90,16 @@
       "name": "课例汇学",
       "url": "https://ke.video",
       "domain": "ke.video",
-      "summary": "精品课例聚合：视频嵌入 B 站分享，点击纪要的标题或要点自动跳转到对应讲解片段，配套课件、教案、学案一并呈现。后续将和题库打通，按知识点与标签做关联。",
-      "highlights": ["纪要跳转", "课件教案", "知识点关联"],
-      "platforms": ["Web", "即将上线"],
+      "summary": "精品课例聚合。视频嵌入 B 站分享，点击图文纪要的标题或要点自动跳转到对应讲解片段，配套课件、教案、学案同步呈现；后续与题库打通，按知识点和标签双向关联。",
+      "highlights": [
+        "跳转定位",
+        "课件配套",
+        "题库打通"
+      ],
+      "platforms": [
+        "Web",
+        "即将上线"
+      ],
       "status": "soon",
       "accent": "rose"
     }
@@ -52,7 +111,7 @@
       "handle": "智教云栈",
       "url": "",
       "frequency": "活跃更新",
-      "summary": "技术类文章、最新研究成果、网站更新发布，以及深加工的教学内容；近期主推初中英语、地理、道法等学科的图文纪要，素材来自国家云平台精品课与新课标课例。",
+      "summary": "技术类文章、最新研究成果与网站更新发布；深加工的教学内容也会在这里首发。近期主推初中英语、地理、道法等学科的图文纪要，素材来自国家云平台精品课与新课标课例。",
       "kind": "qrcode"
     },
     {
@@ -61,7 +120,7 @@
       "handle": "智教云栈",
       "url": "https://space.bilibili.com/318005018",
       "frequency": "高频更新",
-      "summary": "投递课例视频，配字幕与纪要简介，和课例汇学打通；点开视频即可跳转到对应知识点讲解。",
+      "summary": "课例视频主要投放阵地。每条视频配字幕与纪要简介，并和课例汇学打通，从纪要可以直接跳到对应讲解片段。",
       "kind": "link"
     },
     {
@@ -70,7 +129,7 @@
       "handle": "智教云栈",
       "url": "https://www.xiaohongshu.com/user/profile/5d49126b0000000010035cc0",
       "frequency": "低频更新",
-      "summary": "同步部分图文内容与教学资源，作为辅助分发渠道。",
+      "summary": "同步部分图文内容与教学资源，作为公众号之外的辅助分发渠道。",
       "kind": "link"
     },
     {
@@ -79,7 +138,7 @@
       "handle": "智教云栈",
       "url": "https://www.iesdouyin.com/share/user/MS4wLjABAAAAETAnyTl2j7BXlX2ERa5NIiMV7otdtp67qpdfucuyvOI",
       "frequency": "低频更新",
-      "summary": "课例切片与教学片段的分发窗口，更新较少。",
+      "summary": "课例切片与教学片段的分发窗口，更新频率低于 B 站与公众号。",
       "kind": "link"
     }
   ]

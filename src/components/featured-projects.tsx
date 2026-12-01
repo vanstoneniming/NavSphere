@@ -4,6 +4,12 @@ import { WechatQrPanel } from '@/components/wechat-official-account'
 import { ArrowUpRight, ExternalLink, Sparkles } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
+interface ProjectTool {
+  name: string
+  path: string
+  desc: string
+}
+
 interface Project {
   id: string
   name: string
@@ -14,6 +20,7 @@ interface Project {
   platforms: string[]
   status: 'online' | 'soon'
   accent: string
+  tools?: ProjectTool[]
 }
 
 interface Channel {
@@ -53,6 +60,32 @@ function accentOf(key: string) {
   return ACCENTS[key] ?? ACCENTS.teal
 }
 
+/** 有工具清单的项目，卡片下方展开一组快捷入口 */
+function ToolRow({ project }: { project: Project }) {
+  if (!project.tools?.length) return null
+  return (
+    <div className="mb-3 rounded-lg bg-muted/50 p-2">
+      <div className="mb-1 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+        教师工具
+      </div>
+      <div className="flex flex-wrap gap-1">
+        {project.tools.map((tool) => (
+          <a
+            key={tool.path}
+            href={`${project.url}${tool.path}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={tool.desc}
+            className="rounded border bg-background px-1.5 py-0.5 text-[10px] leading-4 text-foreground/80 transition-colors hover:border-foreground/30 hover:text-foreground"
+          >
+            {tool.name}
+          </a>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 /**
  * 首页顶部：自研项目展示 + 自媒体矩阵
  * 数据来自 src/navsphere/content/projects.json，改内容不需要动组件
@@ -80,11 +113,8 @@ export function FeaturedProjects({ siteData }: { siteData: SiteConfig }) {
             const accent = accentOf(project.accent)
             const isSoon = project.status === 'soon'
             return (
-              <a
+              <div
                 key={project.id}
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
                 className={cn(
                   'group relative flex flex-col overflow-hidden rounded-xl border bg-card p-4 shadow-sm transition-all',
                   'hover:-translate-y-0.5 hover:shadow-md',
@@ -94,7 +124,16 @@ export function FeaturedProjects({ siteData }: { siteData: SiteConfig }) {
                 <span className={cn('absolute inset-x-0 top-0 h-0.5', accent.bar)} />
 
                 <div className="mb-2 flex items-start justify-between gap-2">
-                  <h3 className="text-sm font-semibold leading-tight">{project.name}</h3>
+                  <h3 className="text-sm font-semibold leading-tight">
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:underline hover:underline-offset-2"
+                    >
+                      {project.name}
+                    </a>
+                  </h3>
                   {isSoon ? (
                     <span className="shrink-0 rounded-full border border-dashed px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
                       即将上线
@@ -119,11 +158,13 @@ export function FeaturedProjects({ siteData }: { siteData: SiteConfig }) {
                   ))}
                 </div>
 
+                <ToolRow project={project} />
+
                 <div className="mt-auto flex items-center justify-between gap-2 border-t pt-2.5 text-[11px] text-muted-foreground">
                   <span className="truncate font-mono">{project.domain}</span>
                   <span className="shrink-0">{project.platforms.join(' · ')}</span>
                 </div>
-              </a>
+              </div>
             )
           })}
         </div>
