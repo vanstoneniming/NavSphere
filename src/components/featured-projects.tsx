@@ -33,6 +33,15 @@ interface Channel {
   kind: 'qrcode' | 'link'
 }
 
+interface Service {
+  id: string
+  name: string
+  url: string
+  tagline: string
+  summary: string
+  tags: string[]
+}
+
 const ACCENTS: Record<string, { bar: string; chip: string; glow: string }> = {
   teal: {
     bar: 'bg-teal-500/70',
@@ -53,6 +62,11 @@ const ACCENTS: Record<string, { bar: string; chip: string; glow: string }> = {
     bar: 'bg-rose-500/70',
     chip: 'bg-rose-500/10 text-rose-700 dark:text-rose-300',
     glow: 'group-hover:border-rose-500/40',
+  },
+  slate: {
+    bar: 'bg-slate-500/70',
+    chip: 'bg-slate-500/10 text-slate-700 dark:text-slate-300',
+    glow: 'group-hover:border-slate-500/40',
   },
 }
 
@@ -93,6 +107,7 @@ function ToolRow({ project }: { project: Project }) {
 export function FeaturedProjects({ siteData }: { siteData: SiteConfig }) {
   const projects = (projectsData.projects ?? []) as Project[]
   const channels = (projectsData.channels ?? []) as Channel[]
+  const services = (projectsData.services ?? []) as Service[]
 
   return (
     <div className="space-y-8">
@@ -169,6 +184,49 @@ export function FeaturedProjects({ siteData }: { siteData: SiteConfig }) {
           })}
         </div>
       </section>
+
+      {services.length > 0 && (
+        <section aria-labelledby="services-heading">
+          <div className="mb-3">
+            <h2 id="services-heading" className="text-base font-medium tracking-tight">
+              对外服务
+            </h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              课程视频、教辅与试题的加工服务，固定套餐与报价，可直接下单咨询。
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            {services.map((service) => (
+              <a
+                key={service.id}
+                href={service.url}
+                className="group flex flex-col rounded-xl border bg-card p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-slate-500/40 hover:shadow-md"
+              >
+                <div className="mb-1 flex items-center justify-between gap-2">
+                  <h3 className="text-sm font-semibold">{service.name}</h3>
+                  <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                    查看服务页
+                    <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </div>
+                <p className="mb-2 text-xs font-medium text-muted-foreground">{service.tagline}</p>
+                <p className="mb-3 text-xs leading-relaxed text-muted-foreground">{service.summary}</p>
+                <div className="mt-auto flex flex-wrap gap-1.5">
+                  {service.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-md bg-slate-500/10 px-1.5 py-0.5 text-[10px] font-medium text-slate-700 dark:text-slate-300"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section aria-labelledby="channels-heading">
         <div className="mb-3">
