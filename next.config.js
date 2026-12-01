@@ -30,6 +30,10 @@ const nextConfig = {
         destination: '/zhixue-studio.html'
       },
       {
+        source: '/nav-links-check',
+        destination: '/nav-links-check.html'
+      },
+      {
         source: '/api/auth/:path*',
         destination: '/api/auth/:path*'
       },

@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>智教云站 · 导航链接检查表</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+         background:#faf9f6; color:#1b1f1d; line-height:1.6; }
+  header { position:sticky; top:0; background:rgba(250,249,246,.94); backdrop-filter:blur(10px);
+           border-bottom:1px solid #e2ddd1; padding:14px 20px; z-index:5; }
+  h1 { margin:0 0 6px; font-size:17px; }
+  .meta { font-size:12px; color:#6b7168; }
+  .toolbar { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+  .toolbar input { flex:1; min-width:200px; padding:7px 10px; border:1px solid #d8d0bf;
+                    border-radius:8px; font-size:13px; background:#fff; }
+  .toolbar button { padding:7px 12px; border-radius:8px; border:1px solid #d8d0bf;
+                     background:#fff; font-size:12px; cursor:pointer; }
+  .toolbar button.on { background:#0f6b5b; color:#fff; border-color:#0f6b5b; }
+  main { padding:14px 20px 60px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { text-align:left; font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+        color:#8a8f88; border-bottom:1px solid #e2ddd1; padding:8px 10px; position:sticky; top:96px;
+        background:#faf9f6; }
+  td { padding:9px 10px; border-bottom:1px solid #eee9dd; vertical-align:top; }
+  tr.bad { background:#fff6f4; }
+  tr.bad .status { color:#b4451f; font-weight:600; }
+  tr:not(.bad) .status { color:#7a8a80; }
+  .cat { color:#6b7168; font-size:12px; white-space:nowrap; }
+  .title a { color:#12463c; font-weight:600; text-decoration:none; border-bottom:1px solid #bcd9cf; }
+  .title a:hover { border-color:#0f6b5b; }
+  .url a { color:#6b7168; font-size:11.5px; word-break:break-all; text-decoration:none; }
+  .url a:hover { color:#0f6b5b; text-decoration:underline; }
+  .status { font-size:11.5px; white-space:nowrap; }
+  @media (max-width:760px) {
+    .url { display:none; }
+    th:nth-child(3) { display:none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>智教云站 · 导航链接检查表</h1>
+  <div class="meta">共 149 个条目 · 标红 23 个为本地/代理检测异常 · 点击标题或 URL 直接打开</div>
+  <div class="toolbar">
+    <input id="q" placeholder="搜索标题、分类或 URL…" />
+    <button id="onlyBad">只看异常</button>
+    <button id="reset">全部</button>
+  </div>
+</header>
+<main>
+<table>
+<thead><tr><th style="width:14%">分类</th><th style="width:24%">标题</th><th>链接</th><th style="width:16%">检测</th></tr></thead>
+<tbody id="rows">
+    <tr class="">
+      <td class="cat">教务与管理</td>
+      <td class="title"><a href="https://count.mingzi.net/" target="_blank" rel="noopener noreferrer">极简成绩统计</a></td>
+      <td class="url"><a href="https://count.mingzi.net/" target="_blank" rel="noopener noreferrer">https://count.mingzi.net/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">教务与管理</td>
+      <td class="title"><a href="https://cs.tihe.cc/" target="_blank" rel="noopener noreferrer">校园选课系统</a></td>
+      <td class="url"><a href="https://cs.tihe.cc/" target="_blank" rel="noopener noreferrer">https://cs.tihe.cc/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">教务与管理</td>
+      <td class="title"><a href="https://pk.tihe.cc" target="_blank" rel="noopener noreferrer">K12 排课表系统</a></td>
+      <td class="url"><a href="https://pk.tihe.cc" target="_blank" rel="noopener noreferrer">https://pk.tihe.cc</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">教务与管理</td>
+      <td class="title"><a href="https://sbs.tihe.cc" target="_blank" rel="noopener noreferrer">学生行为管理系统</a></td>
+      <td class="url"><a href="https://sbs.tihe.cc" target="_blank" rel="noopener noreferrer">https://sbs.tihe.cc</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">教务与管理</td>
+      <td class="title"><a href="https://dingxiangdehuayuanwang.top/" target="_blank" rel="noopener noreferrer">丁香的小花园工具箱</a></td>
+      <td class="url"><a href="https://dingxiangdehuayuanwang.top/" target="_blank" rel="noopener noreferrer">https://dingxiangdehuayuanwang.top/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">备课与出题</td>
+      <td class="title"><a href="https://ti.video" target="_blank" rel="noopener noreferrer">智学题库 | 北京地区</a></td>
+      <td class="url"><a href="https://ti.video" target="_blank" rel="noopener noreferrer">https://ti.video</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">备课与出题</td>
+      <td class="title"><a href="https://www.zxxk.com" target="_blank" rel="noopener noreferrer">学科网</a></td>
+      <td class="url"><a href="https://www.zxxk.com" target="_blank" rel="noopener noreferrer">https://www.zxxk.com</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">备课与出题</td>
+      <td class="title"><a href="https://kmath.cn/math/ti_list.aspx" target="_blank" rel="noopener noreferrer">Kmath科数网</a></td>
+      <td class="url"><a href="https://kmath.cn/math/ti_list.aspx" target="_blank" rel="noopener noreferrer">https://kmath.cn/math/ti_list.aspx</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">备课与出题</td>
+      <td class="title"><a href="https://www.jingyuzujuan.com/" target="_blank" rel="noopener noreferrer">鲸屿组卷 | 高中物理</a></td>
+      <td class="url"><a href="https://www.jingyuzujuan.com/" target="_blank" rel="noopener noreferrer">https://www.jingyuzujuan.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">备课与出题</td>
+      <td class="title"><a href="https://tihe.cc" target="_blank" rel="noopener noreferrer">题盒 | 北京地区中学试题库</a></td>
+      <td class="url"><a href="https://tihe.cc" target="_blank" rel="noopener noreferrer">https://tihe.cc</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="bad">
+      <td class="cat">备课与出题</td>
+      <td class="title"><a href="https://www.xuexilab.cn/library/subjects" target="_blank" rel="noopener noreferrer">刷题实验室</a></td>
+      <td class="url"><a href="https://www.xuexilab.cn/library/subjects" target="_blank" rel="noopener noreferrer">https://www.xuexilab.cn/library/subjects</a></td>
+      <td class="status">⚠ DNS 解析失败</td>
+    </tr>
+    <tr class="">
+      <td class="cat">备课与出题</td>
+      <td class="title"><a href="https://basic.smartedu.cn/" target="_blank" rel="noopener noreferrer">国家中小学智慧教育平台</a></td>
+      <td class="url"><a href="https://basic.smartedu.cn/" target="_blank" rel="noopener noreferrer">https://basic.smartedu.cn/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">备课与出题</td>
+      <td class="title"><a href="https://reading.smartedu.cn/" target="_blank" rel="noopener noreferrer">国家智慧教育读书平台</a></td>
+      <td class="url"><a href="https://reading.smartedu.cn/" target="_blank" rel="noopener noreferrer">https://reading.smartedu.cn/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">备课与出题</td>
+      <td class="title"><a href="https://www.dayin.page/" target="_blank" rel="noopener noreferrer">习题打印生成器</a></td>
+      <td class="url"><a href="https://www.dayin.page/" target="_blank" rel="noopener noreferrer">https://www.dayin.page/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="bad">
+      <td class="cat">备课与出题</td>
+      <td class="title"><a href="https://wordwall.net/sc" target="_blank" rel="noopener noreferrer">Wordwall</a></td>
+      <td class="url"><a href="https://wordwall.net/sc" target="_blank" rel="noopener noreferrer">https://wordwall.net/sc</a></td>
+      <td class="status">⚠ 403（可能拒绝脚本）</td>
+    </tr>
+    <tr class="">
+      <td class="cat">备课与出题</td>
+      <td class="title"><a href="https://www.examcoo.com/" target="_blank" rel="noopener noreferrer">考试酷</a></td>
+      <td class="url"><a href="https://www.examcoo.com/" target="_blank" rel="noopener noreferrer">https://www.examcoo.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">备课与出题</td>
+      <td class="title"><a href="https://www.youyi100.com/" target="_blank" rel="noopener noreferrer">优翼教学资源网</a></td>
+      <td class="url"><a href="https://www.youyi100.com/" target="_blank" rel="noopener noreferrer">https://www.youyi100.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="bad">
+      <td class="cat">备课与出题</td>
+      <td class="title"><a href="https://www.bishunw.com/" target="_blank" rel="noopener noreferrer">笔顺网</a></td>
+      <td class="url"><a href="https://www.bishunw.com/" target="_blank" rel="noopener noreferrer">https://www.bishunw.com/</a></td>
+      <td class="status">⚠ 连接被拒绝</td>
+    </tr>
+    <tr class="">
+      <td class="cat">备课与出题</td>
+      <td class="title"><a href="https://www.tuxiaoguai.com/" target="_blank" rel="noopener noreferrer">兔小乖字帖</a></td>
+      <td class="url"><a href="https://www.tuxiaoguai.com/" target="_blank" rel="noopener noreferrer">https://www.tuxiaoguai.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="bad">
+      <td class="cat">备课与出题</td>
+      <td class="title"><a href="https://www.yinbiao5.com/18.html" target="_blank" rel="noopener noreferrer">音标翻译工具</a></td>
+      <td class="url"><a href="https://www.yinbiao5.com/18.html" target="_blank" rel="noopener noreferrer">https://www.yinbiao5.com/18.html</a></td>
+      <td class="status">⚠ 证书错误</td>
+    </tr>
+    <tr class="">
+      <td class="cat">理科与互动</td>
+      <td class="title"><a href="https://phet.colorado.edu/" target="_blank" rel="noopener noreferrer">PhET 理科虚拟演示</a></td>
+      <td class="url"><a href="https://phet.colorado.edu/" target="_blank" rel="noopener noreferrer">https://phet.colorado.edu/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">理科与互动</td>
+      <td class="title"><a href="https://dajiaoai.com/s/ESPYJ7LZ" target="_blank" rel="noopener noreferrer">大角几何</a></td>
+      <td class="url"><a href="https://dajiaoai.com/s/ESPYJ7LZ" target="_blank" rel="noopener noreferrer">https://dajiaoai.com/s/ESPYJ7LZ</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">理科与互动</td>
+      <td class="title"><a href="https://www.hzdianyu.cn/problems/lesson/7c8c9589-43e5-4663-b3f5-f3c679483577" target="_blank" rel="noopener noreferrer">解析几何互动学习</a></td>
+      <td class="url"><a href="https://www.hzdianyu.cn/problems/lesson/7c8c9589-43e5-4663-b3f5-f3c679483577" target="_blank" rel="noopener noreferrer">https://www.hzdianyu.cn/problems/lesson/7c8c9589-43e5-4663-b3f5-f3c679483577</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">理科与互动</td>
+      <td class="title"><a href="https://ke.video" target="_blank" rel="noopener noreferrer">教学视频库</a></td>
+      <td class="url"><a href="https://ke.video" target="_blank" rel="noopener noreferrer">https://ke.video</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">理科与互动</td>
+      <td class="title"><a href="https://www.geogebra.org" target="_blank" rel="noopener noreferrer">GeoGebra 动态数学</a></td>
+      <td class="url"><a href="https://www.geogebra.org" target="_blank" rel="noopener noreferrer">https://www.geogebra.org</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="bad">
+      <td class="cat">理科与互动</td>
+      <td class="title"><a href="https://www.netpad.net.cn/resource_web" target="_blank" rel="noopener noreferrer">网络画板 | 资源中心</a></td>
+      <td class="url"><a href="https://www.netpad.net.cn/resource_web" target="_blank" rel="noopener noreferrer">https://www.netpad.net.cn/resource_web</a></td>
+      <td class="status">⚠ 301 跳转</td>
+    </tr>
+    <tr class="">
+      <td class="cat">理科与互动</td>
+      <td class="title"><a href="https://www.nobook.com/index.html" target="_blank" rel="noopener noreferrer">NOBOOK 虚拟实验</a></td>
+      <td class="url"><a href="https://www.nobook.com/index.html" target="_blank" rel="noopener noreferrer">https://www.nobook.com/index.html</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">理科与互动</td>
+      <td class="title"><a href="https://www.desmos.com/?lang=zh-CN" target="_blank" rel="noopener noreferrer">Desmos 图形计算器</a></td>
+      <td class="url"><a href="https://www.desmos.com/?lang=zh-CN" target="_blank" rel="noopener noreferrer">https://www.desmos.com/?lang=zh-CN</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">理科与互动</td>
+      <td class="title"><a href="https://www.latexlive.com/" target="_blank" rel="noopener noreferrer">在线 LaTeX 公式编辑器</a></td>
+      <td class="url"><a href="https://www.latexlive.com/" target="_blank" rel="noopener noreferrer">https://www.latexlive.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">理科与互动</td>
+      <td class="title"><a href="https://www.allhistory.com/map" target="_blank" rel="noopener noreferrer">全历史 · 时空地图</a></td>
+      <td class="url"><a href="https://www.allhistory.com/map" target="_blank" rel="noopener noreferrer">https://www.allhistory.com/map</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">理科与互动</td>
+      <td class="title"><a href="https://datav.aliyun.com/portal/school/atlas/area_selector" target="_blank" rel="noopener noreferrer">DataV 地理小工具</a></td>
+      <td class="url"><a href="https://datav.aliyun.com/portal/school/atlas/area_selector" target="_blank" rel="noopener noreferrer">https://datav.aliyun.com/portal/school/atlas/area_selector</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">理科与互动</td>
+      <td class="title"><a href="https://bouncyballs.org/" target="_blank" rel="noopener noreferrer">噪音可视化 Bouncy Balls</a></td>
+      <td class="url"><a href="https://bouncyballs.org/" target="_blank" rel="noopener noreferrer">https://bouncyballs.org/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">理科与互动</td>
+      <td class="title"><a href="https://github.com/bilawalsidhu/gods-eye-view" target="_blank" rel="noopener noreferrer">God&#x27;s Eye View</a></td>
+      <td class="url"><a href="https://github.com/bilawalsidhu/gods-eye-view" target="_blank" rel="noopener noreferrer">https://github.com/bilawalsidhu/gods-eye-view</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">理科与互动</td>
+      <td class="title"><a href="https://china-puzzle-00354814-1257902869.cos-website.ap-chengdu.myqcloud.com/human-0903e.html" target="_blank" rel="noopener noreferrer">山河人机 · 中国行政区划拼图</a></td>
+      <td class="url"><a href="https://china-puzzle-00354814-1257902869.cos-website.ap-chengdu.myqcloud.com/human-0903e.html" target="_blank" rel="noopener noreferrer">https://china-puzzle-00354814-1257902869.cos-website.ap-chengdu.myqcloud.com/human-0903e.html</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">理科与互动</td>
+      <td class="title"><a href="https://www.geographylens.com/index.html" target="_blank" rel="noopener noreferrer">地理视界 Geography Lens</a></td>
+      <td class="url"><a href="https://www.geographylens.com/index.html" target="_blank" rel="noopener noreferrer">https://www.geographylens.com/index.html</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">理科与互动</td>
+      <td class="title"><a href="https://wedulab.com/?lang=zh-CN" target="_blank" rel="noopener noreferrer">WeduLab 教学工具集</a></td>
+      <td class="url"><a href="https://wedulab.com/?lang=zh-CN" target="_blank" rel="noopener noreferrer">https://wedulab.com/?lang=zh-CN</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">理科与互动</td>
+      <td class="title"><a href="https://worldwidetelescope.org/" target="_blank" rel="noopener noreferrer">WorldWide Telescope</a></td>
+      <td class="url"><a href="https://worldwidetelescope.org/" target="_blank" rel="noopener noreferrer">https://worldwidetelescope.org/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">理科与互动</td>
+      <td class="title"><a href="https://www.openspaceproject.com/" target="_blank" rel="noopener noreferrer">OpenSpace</a></td>
+      <td class="url"><a href="https://www.openspaceproject.com/" target="_blank" rel="noopener noreferrer">https://www.openspaceproject.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="bad">
+      <td class="cat">理科与互动</td>
+      <td class="title"><a href="https://stellarium-web.org/" target="_blank" rel="noopener noreferrer">Stellarium Web</a></td>
+      <td class="url"><a href="https://stellarium-web.org/" target="_blank" rel="noopener noreferrer">https://stellarium-web.org/</a></td>
+      <td class="status">⚠ 超时（代理下 200）</td>
+    </tr>
+    <tr class="">
+      <td class="cat">理科与互动</td>
+      <td class="title"><a href="https://www.heavens-above.com/" target="_blank" rel="noopener noreferrer">Heavens-Above</a></td>
+      <td class="url"><a href="https://www.heavens-above.com/" target="_blank" rel="noopener noreferrer">https://www.heavens-above.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">理科与互动</td>
+      <td class="title"><a href="https://sky.esa.int/" target="_blank" rel="noopener noreferrer">ESASky</a></td>
+      <td class="url"><a href="https://sky.esa.int/" target="_blank" rel="noopener noreferrer">https://sky.esa.int/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="bad">
+      <td class="cat">理科与互动</td>
+      <td class="title"><a href="https://lab.tongjiang.app/" target="_blank" rel="noopener noreferrer">铜匠实验室 Tongjiang Lab</a></td>
+      <td class="url"><a href="https://lab.tongjiang.app/" target="_blank" rel="noopener noreferrer">https://lab.tongjiang.app/</a></td>
+      <td class="status">⚠ DNS 解析失败</td>
+    </tr>
+    <tr class="">
+      <td class="cat">理科与互动</td>
+      <td class="title"><a href="https://seesciencelab.com/" target="_blank" rel="noopener noreferrer">理见 SeeScienceLab</a></td>
+      <td class="url"><a href="https://seesciencelab.com/" target="_blank" rel="noopener noreferrer">https://seesciencelab.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI教育平台</td>
+      <td class="title"><a href="https://ai.eduyun.cn/" target="_blank" rel="noopener noreferrer">中小学人工智能教育服务平台</a></td>
+      <td class="url"><a href="https://ai.eduyun.cn/" target="_blank" rel="noopener noreferrer">https://ai.eduyun.cn/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI教育平台</td>
+      <td class="title"><a href="https://aic-fe.bnu.edu.cn/" target="_blank" rel="noopener noreferrer">北师大未来教育高精尖创新中心</a></td>
+      <td class="url"><a href="https://aic-fe.bnu.edu.cn/" target="_blank" rel="noopener noreferrer">https://aic-fe.bnu.edu.cn/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI教育平台</td>
+      <td class="title"><a href="https://tkben.aicfe.cn/" target="_blank" rel="noopener noreferrer">智慧教研</a></td>
+      <td class="url"><a href="https://tkben.aicfe.cn/" target="_blank" rel="noopener noreferrer">https://tkben.aicfe.cn/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI教育平台</td>
+      <td class="title"><a href="https://epbl.aicfe.cn/" target="_blank" rel="noopener noreferrer">EPBL 证据导向项目式学习</a></td>
+      <td class="url"><a href="https://epbl.aicfe.cn/" target="_blank" rel="noopener noreferrer">https://epbl.aicfe.cn/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI教育平台</td>
+      <td class="title"><a href="https://www.openinnolab.org.cn/pjedu/home" target="_blank" rel="noopener noreferrer">浦育 OpenInnoLab</a></td>
+      <td class="url"><a href="https://www.openinnolab.org.cn/pjedu/home" target="_blank" rel="noopener noreferrer">https://www.openinnolab.org.cn/pjedu/home</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI教育平台</td>
+      <td class="title"><a href="https://www.inketang.com/" target="_blank" rel="noopener noreferrer">IN课堂</a></td>
+      <td class="url"><a href="https://www.inketang.com/" target="_blank" rel="noopener noreferrer">https://www.inketang.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI教育平台</td>
+      <td class="title"><a href="https://code.org/" target="_blank" rel="noopener noreferrer">Code.org</a></td>
+      <td class="url"><a href="https://code.org/" target="_blank" rel="noopener noreferrer">https://code.org/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="bad">
+      <td class="cat">AI 教育 / AI教育平台</td>
+      <td class="title"><a href="https://www.aerfaying.com/" target="_blank" rel="noopener noreferrer">阿儿法营</a></td>
+      <td class="url"><a href="https://www.aerfaying.com/" target="_blank" rel="noopener noreferrer">https://www.aerfaying.com/</a></td>
+      <td class="status">⚠ 连接重置</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI教育平台</td>
+      <td class="title"><a href="https://www.pblworks.org/" target="_blank" rel="noopener noreferrer">PBLWorks 巴克教育</a></td>
+      <td class="url"><a href="https://www.pblworks.org/" target="_blank" rel="noopener noreferrer">https://www.pblworks.org/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI教育平台</td>
+      <td class="title"><a href="https://pybasic.com/" target="_blank" rel="noopener noreferrer">PyBasic</a></td>
+      <td class="url"><a href="https://pybasic.com/" target="_blank" rel="noopener noreferrer">https://pybasic.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI教育平台</td>
+      <td class="title"><a href="https://terminallearning.dev/" target="_blank" rel="noopener noreferrer">Terminal Learning</a></td>
+      <td class="url"><a href="https://terminallearning.dev/" target="_blank" rel="noopener noreferrer">https://terminallearning.dev/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI教育平台</td>
+      <td class="title"><a href="https://vibeengines.com/" target="_blank" rel="noopener noreferrer">Vibe Engines</a></td>
+      <td class="url"><a href="https://vibeengines.com/" target="_blank" rel="noopener noreferrer">https://vibeengines.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI教育平台</td>
+      <td class="title"><a href="https://open-learn.app/" target="_blank" rel="noopener noreferrer">Open Learn</a></td>
+      <td class="url"><a href="https://open-learn.app/" target="_blank" rel="noopener noreferrer">https://open-learn.app/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI教育平台</td>
+      <td class="title"><a href="https://sqlbolt.com/" target="_blank" rel="noopener noreferrer">SQLBolt</a></td>
+      <td class="url"><a href="https://sqlbolt.com/" target="_blank" rel="noopener noreferrer">https://sqlbolt.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI备课助教</td>
+      <td class="title"><a href="https://aibk.cnki.net/" target="_blank" rel="noopener noreferrer">知网AI智能备课</a></td>
+      <td class="url"><a href="https://aibk.cnki.net/" target="_blank" rel="noopener noreferrer">https://aibk.cnki.net/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI备课助教</td>
+      <td class="title"><a href="https://www.jiaoyanyun.com/" target="_blank" rel="noopener noreferrer">好未来教研云</a></td>
+      <td class="url"><a href="https://www.jiaoyanyun.com/" target="_blank" rel="noopener noreferrer">https://www.jiaoyanyun.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI备课助教</td>
+      <td class="title"><a href="https://ai.jbangai.com/" target="_blank" rel="noopener noreferrer">匠邦AI</a></td>
+      <td class="url"><a href="https://ai.jbangai.com/" target="_blank" rel="noopener noreferrer">https://ai.jbangai.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI备课助教</td>
+      <td class="title"><a href="https://www.teachyun.com/" target="_blank" rel="noopener noreferrer">云教AI</a></td>
+      <td class="url"><a href="https://www.teachyun.com/" target="_blank" rel="noopener noreferrer">https://www.teachyun.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI备课助教</td>
+      <td class="title"><a href="https://www.wanzhi.com/" target="_blank" rel="noopener noreferrer">万知AI</a></td>
+      <td class="url"><a href="https://www.wanzhi.com/" target="_blank" rel="noopener noreferrer">https://www.wanzhi.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI备课助教</td>
+      <td class="title"><a href="https://www.aippt.cn/" target="_blank" rel="noopener noreferrer">AiPPT</a></td>
+      <td class="url"><a href="https://www.aippt.cn/" target="_blank" rel="noopener noreferrer">https://www.aippt.cn/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI备课助教</td>
+      <td class="title"><a href="https://zhiwen.xfyun.cn/" target="_blank" rel="noopener noreferrer">讯飞智文</a></td>
+      <td class="url"><a href="https://zhiwen.xfyun.cn/" target="_blank" rel="noopener noreferrer">https://zhiwen.xfyun.cn/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI备课助教</td>
+      <td class="title"><a href="https://chat-ppt.com/" target="_blank" rel="noopener noreferrer">ChatPPT</a></td>
+      <td class="url"><a href="https://chat-ppt.com/" target="_blank" rel="noopener noreferrer">https://chat-ppt.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="bad">
+      <td class="cat">AI 教育 / AI备课助教</td>
+      <td class="title"><a href="https://myteachers.ai/" target="_blank" rel="noopener noreferrer">MyTeachers</a></td>
+      <td class="url"><a href="https://myteachers.ai/" target="_blank" rel="noopener noreferrer">https://myteachers.ai/</a></td>
+      <td class="status">⚠ 证书错误</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI备课助教</td>
+      <td class="title"><a href="https://mylessonpal.com/" target="_blank" rel="noopener noreferrer">MyLessonPal</a></td>
+      <td class="url"><a href="https://mylessonpal.com/" target="_blank" rel="noopener noreferrer">https://mylessonpal.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="bad">
+      <td class="cat">AI 教育 / AI备课助教</td>
+      <td class="title"><a href="https://ai.youlacloud.com/" target="_blank" rel="noopener noreferrer">优评AI</a></td>
+      <td class="url"><a href="https://ai.youlacloud.com/" target="_blank" rel="noopener noreferrer">https://ai.youlacloud.com/</a></td>
+      <td class="status">⚠ DNS 解析失败</td>
+    </tr>
+    <tr class="bad">
+      <td class="cat">AI 教育 / AI备课助教</td>
+      <td class="title"><a href="https://gpt.bmtribe.com/web/" target="_blank" rel="noopener noreferrer">九本书智能平台</a></td>
+      <td class="url"><a href="https://gpt.bmtribe.com/web/" target="_blank" rel="noopener noreferrer">https://gpt.bmtribe.com/web/</a></td>
+      <td class="status">⚠ 超时</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI备课助教</td>
+      <td class="title"><a href="https://www.coze.cn/" target="_blank" rel="noopener noreferrer">扣子</a></td>
+      <td class="url"><a href="https://www.coze.cn/" target="_blank" rel="noopener noreferrer">https://www.coze.cn/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI备课助教</td>
+      <td class="title"><a href="https://boardmix.cn/" target="_blank" rel="noopener noreferrer">boardmix 博思白板</a></td>
+      <td class="url"><a href="https://boardmix.cn/" target="_blank" rel="noopener noreferrer">https://boardmix.cn/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI备课助教</td>
+      <td class="title"><a href="https://ai.wps.cn/" target="_blank" rel="noopener noreferrer">WPS AI</a></td>
+      <td class="url"><a href="https://ai.wps.cn/" target="_blank" rel="noopener noreferrer">https://ai.wps.cn/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI备课助教</td>
+      <td class="title"><a href="http://ppt.lingganppt.com/home" target="_blank" rel="noopener noreferrer">灵感PPT</a></td>
+      <td class="url"><a href="http://ppt.lingganppt.com/home" target="_blank" rel="noopener noreferrer">http://ppt.lingganppt.com/home</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI备课助教</td>
+      <td class="title"><a href="https://chatexcel.com/" target="_blank" rel="noopener noreferrer">酷表 ChatExcel</a></td>
+      <td class="url"><a href="https://chatexcel.com/" target="_blank" rel="noopener noreferrer">https://chatexcel.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI学科工具</td>
+      <td class="title"><a href="https://www.talkme.ai/" target="_blank" rel="noopener noreferrer">TalkMe</a></td>
+      <td class="url"><a href="https://www.talkme.ai/" target="_blank" rel="noopener noreferrer">https://www.talkme.ai/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="bad">
+      <td class="cat">AI 教育 / AI学科工具</td>
+      <td class="title"><a href="https://www.xtai2026.com/" target="_blank" rel="noopener noreferrer">习题AI小助手</a></td>
+      <td class="url"><a href="https://www.xtai2026.com/" target="_blank" rel="noopener noreferrer">https://www.xtai2026.com/</a></td>
+      <td class="status">⚠ 超时</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI学科工具</td>
+      <td class="title"><a href="https://mathdoit.cn/" target="_blank" rel="noopener noreferrer">MathDoIt</a></td>
+      <td class="url"><a href="https://mathdoit.cn/" target="_blank" rel="noopener noreferrer">https://mathdoit.cn/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI学科工具</td>
+      <td class="title"><a href="https://www.mathgpt.com/" target="_blank" rel="noopener noreferrer">九章大模型 MathGPT</a></td>
+      <td class="url"><a href="https://www.mathgpt.com/" target="_blank" rel="noopener noreferrer">https://www.mathgpt.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI学科工具</td>
+      <td class="title"><a href="https://www.socratopia.app/zh" target="_blank" rel="noopener noreferrer">Socratopia</a></td>
+      <td class="url"><a href="https://www.socratopia.app/zh" target="_blank" rel="noopener noreferrer">https://www.socratopia.app/zh</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="bad">
+      <td class="cat">AI 教育 / AI学科工具</td>
+      <td class="title"><a href="https://app.gatekeep.ai/" target="_blank" rel="noopener noreferrer">Gatekeep</a></td>
+      <td class="url"><a href="https://app.gatekeep.ai/" target="_blank" rel="noopener noreferrer">https://app.gatekeep.ai/</a></td>
+      <td class="status">⚠ DNS 解析失败</td>
+    </tr>
+    <tr class="bad">
+      <td class="cat">AI 教育 / AI学科工具</td>
+      <td class="title"><a href="http://aimwriting.mtutor.engkoo.com/" target="_blank" rel="noopener noreferrer">微软爱写作</a></td>
+      <td class="url"><a href="http://aimwriting.mtutor.engkoo.com/" target="_blank" rel="noopener noreferrer">http://aimwriting.mtutor.engkoo.com/</a></td>
+      <td class="status">⚠ 超时</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI学科工具</td>
+      <td class="title"><a href="https://tingwu.aliyun.com/" target="_blank" rel="noopener noreferrer">通义听悟</a></td>
+      <td class="url"><a href="https://tingwu.aliyun.com/" target="_blank" rel="noopener noreferrer">https://tingwu.aliyun.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI学科工具</td>
+      <td class="title"><a href="https://learnopencode.com/" target="_blank" rel="noopener noreferrer">OpenCode 中文教程</a></td>
+      <td class="url"><a href="https://learnopencode.com/" target="_blank" rel="noopener noreferrer">https://learnopencode.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / AI学科工具</td>
+      <td class="title"><a href="https://edu.cnr.cn/eduzt/ywkwsfsd/" target="_blank" rel="noopener noreferrer">中小学语文示范诵读</a></td>
+      <td class="url"><a href="https://edu.cnr.cn/eduzt/ywkwsfsd/" target="_blank" rel="noopener noreferrer">https://edu.cnr.cn/eduzt/ywkwsfsd/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / 通用大模型</td>
+      <td class="title"><a href="https://kimi.moonshot.cn/" target="_blank" rel="noopener noreferrer">Kimi</a></td>
+      <td class="url"><a href="https://kimi.moonshot.cn/" target="_blank" rel="noopener noreferrer">https://kimi.moonshot.cn/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / 通用大模型</td>
+      <td class="title"><a href="https://chatglm.cn/" target="_blank" rel="noopener noreferrer">智谱清言</a></td>
+      <td class="url"><a href="https://chatglm.cn/" target="_blank" rel="noopener noreferrer">https://chatglm.cn/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / 通用大模型</td>
+      <td class="title"><a href="https://tongyi.aliyun.com/qianwen" target="_blank" rel="noopener noreferrer">通义千问</a></td>
+      <td class="url"><a href="https://tongyi.aliyun.com/qianwen" target="_blank" rel="noopener noreferrer">https://tongyi.aliyun.com/qianwen</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / 通用大模型</td>
+      <td class="title"><a href="https://www.doubao.com/" target="_blank" rel="noopener noreferrer">豆包</a></td>
+      <td class="url"><a href="https://www.doubao.com/" target="_blank" rel="noopener noreferrer">https://www.doubao.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / 通用大模型</td>
+      <td class="title"><a href="https://yiyan.baidu.com/" target="_blank" rel="noopener noreferrer">文心一言</a></td>
+      <td class="url"><a href="https://yiyan.baidu.com/" target="_blank" rel="noopener noreferrer">https://yiyan.baidu.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / 通用大模型</td>
+      <td class="title"><a href="https://yuanbao.tencent.com/" target="_blank" rel="noopener noreferrer">腾讯元宝</a></td>
+      <td class="url"><a href="https://yuanbao.tencent.com/" target="_blank" rel="noopener noreferrer">https://yuanbao.tencent.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / 通用大模型</td>
+      <td class="title"><a href="https://xinghuo.xfyun.cn/" target="_blank" rel="noopener noreferrer">讯飞星火</a></td>
+      <td class="url"><a href="https://xinghuo.xfyun.cn/" target="_blank" rel="noopener noreferrer">https://xinghuo.xfyun.cn/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / 通用大模型</td>
+      <td class="title"><a href="https://metaso.cn/" target="_blank" rel="noopener noreferrer">秘塔AI搜索</a></td>
+      <td class="url"><a href="https://metaso.cn/" target="_blank" rel="noopener noreferrer">https://metaso.cn/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / 通用大模型</td>
+      <td class="title"><a href="https://hailuoai.com/" target="_blank" rel="noopener noreferrer">海螺AI</a></td>
+      <td class="url"><a href="https://hailuoai.com/" target="_blank" rel="noopener noreferrer">https://hailuoai.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / 通用大模型</td>
+      <td class="title"><a href="https://www.tiangong.cn/" target="_blank" rel="noopener noreferrer">天工AI</a></td>
+      <td class="url"><a href="https://www.tiangong.cn/" target="_blank" rel="noopener noreferrer">https://www.tiangong.cn/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / 通用大模型</td>
+      <td class="title"><a href="https://ai.360.com/" target="_blank" rel="noopener noreferrer">360智脑</a></td>
+      <td class="url"><a href="https://ai.360.com/" target="_blank" rel="noopener noreferrer">https://ai.360.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / 通用大模型</td>
+      <td class="title"><a href="https://www.baichuan-ai.com/" target="_blank" rel="noopener noreferrer">百川大模型</a></td>
+      <td class="url"><a href="https://www.baichuan-ai.com/" target="_blank" rel="noopener noreferrer">https://www.baichuan-ai.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="bad">
+      <td class="cat">AI 教育 / 通用大模型</td>
+      <td class="title"><a href="https://raccoon.sensetime.com/" target="_blank" rel="noopener noreferrer">商汤小浣熊</a></td>
+      <td class="url"><a href="https://raccoon.sensetime.com/" target="_blank" rel="noopener noreferrer">https://raccoon.sensetime.com/</a></td>
+      <td class="status">⚠ DNS 解析失败</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / 通用大模型</td>
+      <td class="title"><a href="https://cp.baidu.com/" target="_blank" rel="noopener noreferrer">橙篇AI</a></td>
+      <td class="url"><a href="https://cp.baidu.com/" target="_blank" rel="noopener noreferrer">https://cp.baidu.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / 通用大模型</td>
+      <td class="title"><a href="https://ai-bot.cn/" target="_blank" rel="noopener noreferrer">AI工具集导航</a></td>
+      <td class="url"><a href="https://ai-bot.cn/" target="_blank" rel="noopener noreferrer">https://ai-bot.cn/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">AI 教育 / 通用大模型</td>
+      <td class="title"><a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude</a></td>
+      <td class="url"><a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">https://claude.ai/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="bad">
+      <td class="cat">AI 教育 / 通用大模型</td>
+      <td class="title"><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a></td>
+      <td class="url"><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">https://chatgpt.com/</a></td>
+      <td class="status">⚠ 本机不可达（代理 200）</td>
+    </tr>
+    <tr class="bad">
+      <td class="cat">AI 教育 / 通用大模型</td>
+      <td class="title"><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini</a></td>
+      <td class="url"><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">https://gemini.google.com/</a></td>
+      <td class="status">⚠ 本机不可达（代理 200）</td>
+    </tr>
+    <tr class="bad">
+      <td class="cat">AI 教育 / 通用大模型</td>
+      <td class="title"><a href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">Perplexity</a></td>
+      <td class="url"><a href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">https://www.perplexity.ai/</a></td>
+      <td class="status">⚠ 403（代理）</td>
+    </tr>
+    <tr class="bad">
+      <td class="cat">课件多媒体</td>
+      <td class="title"><a href="https://www.canva.cn" target="_blank" rel="noopener noreferrer">Canva 可画</a></td>
+      <td class="url"><a href="https://www.canva.cn" target="_blank" rel="noopener noreferrer">https://www.canva.cn</a></td>
+      <td class="status">⚠ 403</td>
+    </tr>
+    <tr class="">
+      <td class="cat">课件多媒体</td>
+      <td class="title"><a href="https://www.gaoding.com" target="_blank" rel="noopener noreferrer">稿定设计</a></td>
+      <td class="url"><a href="https://www.gaoding.com" target="_blank" rel="noopener noreferrer">https://www.gaoding.com</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">课件多媒体</td>
+      <td class="title"><a href="https://www.feixianglaoshi.com" target="_blank" rel="noopener noreferrer">飞象老师</a></td>
+      <td class="url"><a href="https://www.feixianglaoshi.com" target="_blank" rel="noopener noreferrer">https://www.feixianglaoshi.com</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">课件多媒体</td>
+      <td class="title"><a href="https://k.seewo.com/courseroom/courseware-official/index" target="_blank" rel="noopener noreferrer">希沃白板课件库</a></td>
+      <td class="url"><a href="https://k.seewo.com/courseroom/courseware-official/index" target="_blank" rel="noopener noreferrer">https://k.seewo.com/courseroom/courseware-official/index</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">课件多媒体</td>
+      <td class="title"><a href="https://www.2ppt.com/" target="_blank" rel="noopener noreferrer">2PPT 模板</a></td>
+      <td class="url"><a href="https://www.2ppt.com/" target="_blank" rel="noopener noreferrer">https://www.2ppt.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">课件多媒体</td>
+      <td class="title"><a href="https://www.islide.cc/" target="_blank" rel="noopener noreferrer">iSlide</a></td>
+      <td class="url"><a href="https://www.islide.cc/" target="_blank" rel="noopener noreferrer">https://www.islide.cc/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">课件多媒体</td>
+      <td class="title"><a href="https://www.processon.com/" target="_blank" rel="noopener noreferrer">ProcessOn</a></td>
+      <td class="url"><a href="https://www.processon.com/" target="_blank" rel="noopener noreferrer">https://www.processon.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">课件多媒体</td>
+      <td class="title"><a href="https://xmind.cn/" target="_blank" rel="noopener noreferrer">Xmind</a></td>
+      <td class="url"><a href="https://xmind.cn/" target="_blank" rel="noopener noreferrer">https://xmind.cn/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="bad">
+      <td class="cat">课件多媒体</td>
+      <td class="title"><a href="https://shutu.cn/" target="_blank" rel="noopener noreferrer">TreeMind 树图</a></td>
+      <td class="url"><a href="https://shutu.cn/" target="_blank" rel="noopener noreferrer">https://shutu.cn/</a></td>
+      <td class="status">⚠ 403</td>
+    </tr>
+    <tr class="">
+      <td class="cat">课件多媒体</td>
+      <td class="title"><a href="https://github.com/hugohe3/ppt-master" target="_blank" rel="noopener noreferrer">PPT Master</a></td>
+      <td class="url"><a href="https://github.com/hugohe3/ppt-master" target="_blank" rel="noopener noreferrer">https://github.com/hugohe3/ppt-master</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">课件多媒体</td>
+      <td class="title"><a href="https://github.com/cathrynlavery/diagram-design" target="_blank" rel="noopener noreferrer">Diagram Design</a></td>
+      <td class="url"><a href="https://github.com/cathrynlavery/diagram-design" target="_blank" rel="noopener noreferrer">https://github.com/cathrynlavery/diagram-design</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">课件多媒体</td>
+      <td class="title"><a href="https://github.com/vanstoneniming/workbook-to-docx-pptx" target="_blank" rel="noopener noreferrer">教辅转 Word/PPT</a></td>
+      <td class="url"><a href="https://github.com/vanstoneniming/workbook-to-docx-pptx" target="_blank" rel="noopener noreferrer">https://github.com/vanstoneniming/workbook-to-docx-pptx</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">效率工具集</td>
+      <td class="title"><a href="https://www.datatool.vip/" target="_blank" rel="noopener noreferrer">视频下载解析工具</a></td>
+      <td class="url"><a href="https://www.datatool.vip/" target="_blank" rel="noopener noreferrer">https://www.datatool.vip/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">效率工具集</td>
+      <td class="title"><a href="https://www.ilovepdf.com/zh-cn" target="_blank" rel="noopener noreferrer">iLovePDF</a></td>
+      <td class="url"><a href="https://www.ilovepdf.com/zh-cn" target="_blank" rel="noopener noreferrer">https://www.ilovepdf.com/zh-cn</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">效率工具集</td>
+      <td class="title"><a href="https://tools.pdf24.org/zh/" target="_blank" rel="noopener noreferrer">PDF24 Tools</a></td>
+      <td class="url"><a href="https://tools.pdf24.org/zh/" target="_blank" rel="noopener noreferrer">https://tools.pdf24.org/zh/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">效率工具集</td>
+      <td class="title"><a href="https://www.zhijiaoyunzhan.com/mineru" target="_blank" rel="noopener noreferrer">MinerU 文档解析</a></td>
+      <td class="url"><a href="https://www.zhijiaoyunzhan.com/mineru" target="_blank" rel="noopener noreferrer">https://www.zhijiaoyunzhan.com/mineru</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">效率工具集</td>
+      <td class="title"><a href="https://pudone.com/" target="_blank" rel="noopener noreferrer">pudone! 在线工具集</a></td>
+      <td class="url"><a href="https://pudone.com/" target="_blank" rel="noopener noreferrer">https://pudone.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">效率工具集</td>
+      <td class="title"><a href="https://shiti.yichengfuture.cn/" target="_blank" rel="noopener noreferrer">一个学生复习系统</a></td>
+      <td class="url"><a href="https://shiti.yichengfuture.cn/" target="_blank" rel="noopener noreferrer">https://shiti.yichengfuture.cn/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">效率工具集</td>
+      <td class="title"><a href="https://convertio.co/zh/" target="_blank" rel="noopener noreferrer">Convertio 格式转换</a></td>
+      <td class="url"><a href="https://convertio.co/zh/" target="_blank" rel="noopener noreferrer">https://convertio.co/zh/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">效率工具集</td>
+      <td class="title"><a href="https://www.figdraw.com/static/index.html" target="_blank" rel="noopener noreferrer">Figdraw 绘科研</a></td>
+      <td class="url"><a href="https://www.figdraw.com/static/index.html" target="_blank" rel="noopener noreferrer">https://www.figdraw.com/static/index.html</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="bad">
+      <td class="cat">效率工具集</td>
+      <td class="title"><a href="https://transmart.qq.com/zh-CN/index" target="_blank" rel="noopener noreferrer">腾讯交互翻译</a></td>
+      <td class="url"><a href="https://transmart.qq.com/zh-CN/index" target="_blank" rel="noopener noreferrer">https://transmart.qq.com/zh-CN/index</a></td>
+      <td class="status">⚠ 超时</td>
+    </tr>
+    <tr class="">
+      <td class="cat">效率工具集</td>
+      <td class="title"><a href="https://write.youdao.com/#/homepage" target="_blank" rel="noopener noreferrer">有道写作</a></td>
+      <td class="url"><a href="https://write.youdao.com/#/homepage" target="_blank" rel="noopener noreferrer">https://write.youdao.com/#/homepage</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">效率工具集</td>
+      <td class="title"><a href="https://www.ijiaodui.com/" target="_blank" rel="noopener noreferrer">爱校对</a></td>
+      <td class="url"><a href="https://www.ijiaodui.com/" target="_blank" rel="noopener noreferrer">https://www.ijiaodui.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">效率工具集</td>
+      <td class="title"><a href="https://markmap.js.org/" target="_blank" rel="noopener noreferrer">Markmap</a></td>
+      <td class="url"><a href="https://markmap.js.org/" target="_blank" rel="noopener noreferrer">https://markmap.js.org/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">效率工具集</td>
+      <td class="title"><a href="https://www.67tool.com/audio/asr" target="_blank" rel="noopener noreferrer">即时工具 · 音频转文字</a></td>
+      <td class="url"><a href="https://www.67tool.com/audio/asr" target="_blank" rel="noopener noreferrer">https://www.67tool.com/audio/asr</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">效率工具集</td>
+      <td class="title"><a href="https://www.remove.bg/zh" target="_blank" rel="noopener noreferrer">Remove.bg</a></td>
+      <td class="url"><a href="https://www.remove.bg/zh" target="_blank" rel="noopener noreferrer">https://www.remove.bg/zh</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">效率工具集</td>
+      <td class="title"><a href="https://tinywow.com/" target="_blank" rel="noopener noreferrer">TinyWow</a></td>
+      <td class="url"><a href="https://tinywow.com/" target="_blank" rel="noopener noreferrer">https://tinywow.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="bad">
+      <td class="cat">效率工具集</td>
+      <td class="title"><a href="https://temp-mail.org/" target="_blank" rel="noopener noreferrer">Temp Mail 临时邮箱</a></td>
+      <td class="url"><a href="https://temp-mail.org/" target="_blank" rel="noopener noreferrer">https://temp-mail.org/</a></td>
+      <td class="status">⚠ 403</td>
+    </tr>
+    <tr class="">
+      <td class="cat">效率工具集</td>
+      <td class="title"><a href="https://snapdrop.net/" target="_blank" rel="noopener noreferrer">Snapdrop</a></td>
+      <td class="url"><a href="https://snapdrop.net/" target="_blank" rel="noopener noreferrer">https://snapdrop.net/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">效率工具集</td>
+      <td class="title"><a href="https://excalidraw.com/" target="_blank" rel="noopener noreferrer">Excalidraw</a></td>
+      <td class="url"><a href="https://excalidraw.com/" target="_blank" rel="noopener noreferrer">https://excalidraw.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">效率工具集</td>
+      <td class="title"><a href="https://www.qrcode-monkey.com/" target="_blank" rel="noopener noreferrer">QR Code Monkey</a></td>
+      <td class="url"><a href="https://www.qrcode-monkey.com/" target="_blank" rel="noopener noreferrer">https://www.qrcode-monkey.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">效率工具集</td>
+      <td class="title"><a href="https://github.com/debpalash/VoiceStudio" target="_blank" rel="noopener noreferrer">VoiceStudio</a></td>
+      <td class="url"><a href="https://github.com/debpalash/VoiceStudio" target="_blank" rel="noopener noreferrer">https://github.com/debpalash/VoiceStudio</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">效率工具集</td>
+      <td class="title"><a href="https://obsidian.md/" target="_blank" rel="noopener noreferrer">Obsidian</a></td>
+      <td class="url"><a href="https://obsidian.md/" target="_blank" rel="noopener noreferrer">https://obsidian.md/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">效率工具集</td>
+      <td class="title"><a href="https://www.notion.so/" target="_blank" rel="noopener noreferrer">Notion</a></td>
+      <td class="url"><a href="https://www.notion.so/" target="_blank" rel="noopener noreferrer">https://www.notion.so/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">效率工具集</td>
+      <td class="title"><a href="https://logseq.com/" target="_blank" rel="noopener noreferrer">Logseq</a></td>
+      <td class="url"><a href="https://logseq.com/" target="_blank" rel="noopener noreferrer">https://logseq.com/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">公众号资源</td>
+      <td class="title"><a href="https://www.zhijiaoyunzhan.com" target="_blank" rel="noopener noreferrer">智教云栈公众号</a></td>
+      <td class="url"><a href="https://www.zhijiaoyunzhan.com" target="_blank" rel="noopener noreferrer">https://www.zhijiaoyunzhan.com</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">公众号资源</td>
+      <td class="title"><a href="https://mp.weixin.qq.com/s/ZE6Z7rAuQ8wMyxX5uStHrA" target="_blank" rel="noopener noreferrer">TeachAny | AI 变成教学设计大师</a></td>
+      <td class="url"><a href="https://mp.weixin.qq.com/s/ZE6Z7rAuQ8wMyxX5uStHrA" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s/ZE6Z7rAuQ8wMyxX5uStHrA</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">公众号资源</td>
+      <td class="title"><a href="https://mp.weixin.qq.com/s/oL16KrXDKLpcYn4xByy4gA" target="_blank" rel="noopener noreferrer">aetherviz 一句话生成3D交互教学页面</a></td>
+      <td class="url"><a href="https://mp.weixin.qq.com/s/oL16KrXDKLpcYn4xByy4gA" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s/oL16KrXDKLpcYn4xByy4gA</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">公众号资源</td>
+      <td class="title"><a href="https://mp.weixin.qq.com/s/3r7Vodr7k172GO4VyhdZBw" target="_blank" rel="noopener noreferrer">GBL 让学习像游戏一样上瘾的教学方法</a></td>
+      <td class="url"><a href="https://mp.weixin.qq.com/s/3r7Vodr7k172GO4VyhdZBw" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s/3r7Vodr7k172GO4VyhdZBw</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">优选开源站</td>
+      <td class="title"><a href="https://github.com/JudgePeach/math-question-bank" target="_blank" rel="noopener noreferrer">MathBank 题库工作台</a></td>
+      <td class="url"><a href="https://github.com/JudgePeach/math-question-bank" target="_blank" rel="noopener noreferrer">https://github.com/JudgePeach/math-question-bank</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">优选开源站</td>
+      <td class="title"><a href="https://github.com/paperclipai/paperclip" target="_blank" rel="noopener noreferrer">Paperclip</a></td>
+      <td class="url"><a href="https://github.com/paperclipai/paperclip" target="_blank" rel="noopener noreferrer">https://github.com/paperclipai/paperclip</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">优选开源站</td>
+      <td class="title"><a href="https://github.com/affaan-m/ECC" target="_blank" rel="noopener noreferrer">ECC</a></td>
+      <td class="url"><a href="https://github.com/affaan-m/ECC" target="_blank" rel="noopener noreferrer">https://github.com/affaan-m/ECC</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">优选开源站</td>
+      <td class="title"><a href="https://n8n.io/" target="_blank" rel="noopener noreferrer">n8n</a></td>
+      <td class="url"><a href="https://n8n.io/" target="_blank" rel="noopener noreferrer">https://n8n.io/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">优选开源站</td>
+      <td class="title"><a href="https://dify.ai/" target="_blank" rel="noopener noreferrer">Dify</a></td>
+      <td class="url"><a href="https://dify.ai/" target="_blank" rel="noopener noreferrer">https://dify.ai/</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">优选开源站</td>
+      <td class="title"><a href="https://github.com/aimod-cc/Agent2API" target="_blank" rel="noopener noreferrer">Agent2API</a></td>
+      <td class="url"><a href="https://github.com/aimod-cc/Agent2API" target="_blank" rel="noopener noreferrer">https://github.com/aimod-cc/Agent2API</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr>
+    <tr class="">
+      <td class="cat">智教服务</td>
+      <td class="title"><a href="/zhixue-studio" target="_blank" rel="noopener noreferrer">课程视频 · 教辅 · 题库加工</a></td>
+      <td class="url"><a href="/zhixue-studio" target="_blank" rel="noopener noreferrer">/zhixue-studio</a></td>
+      <td class="status">✓ 未发现问题</td>
+    </tr></tbody>
+</table>
+</main>
+<script>
+  const q = document.getElementById('q');
+  const onlyBad = document.getElementById('onlyBad');
+  const reset = document.getElementById('reset');
+  let badOnly = false;
+  function apply() {
+    const term = q.value.trim().toLowerCase();
+    for (const tr of document.querySelectorAll('#rows tr')) {
+      const text = tr.innerText.toLowerCase();
+      const isBad = tr.classList.contains('bad');
+      const ok = (!badOnly || isBad) && (!term || text.includes(term));
+      tr.style.display = ok ? '' : 'none';
+    }
+  }
+  q.addEventListener('input', apply);
+  onlyBad.addEventListener('click', () => { badOnly = true; onlyBad.classList.add('on'); reset.classList.remove('on'); apply(); });
+  reset.addEventListener('click', () => { badOnly = false; reset.classList.add('on'); onlyBad.classList.remove('on'); apply(); });
+  apply();
+</script>
+</body>
+</html>
