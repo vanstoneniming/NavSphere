@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import type { NavigationData, NavigationItem, NavigationSubItem } from '@/types/navigation'
 import type { SiteConfig } from '@/types/site'
 import { NavigationCard } from '@/components/navigation-card'
@@ -24,6 +24,8 @@ interface NavigationContentProps {
 export function NavigationContent({ navigationData, siteData }: NavigationContentProps) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
+  // 教学资源导航默认收起，让自研项目优先展示
+  const [showResources, setShowResources] = useState(false)
 
   // 修复类型检查和搜索逻辑
   const searchResults = useMemo(() => {
@@ -105,6 +107,23 @@ export function NavigationContent({ navigationData, siteData }: NavigationConten
   const handleSearch = (query: string) => {
     setSearchQuery(query)
   }
+
+  // 侧栏点击分类时，先展开「教学资源导航」再滚动定位
+  useEffect(() => {
+    const handleScrollToCategory = (event: Event) => {
+      const detail = (event as CustomEvent<{ id?: string }>).detail
+      if (!detail?.id) return
+      setShowResources(true)
+      // 等折叠展开完成后再滚动，避免目标节点尚未渲染
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          document.getElementById(detail.id!)?.scrollIntoView({ behavior: 'smooth' })
+        }, 60)
+      })
+    }
+    window.addEventListener('navsphere:scroll-to', handleScrollToCategory)
+    return () => window.removeEventListener('navsphere:scroll-to', handleScrollToCategory)
+  }, [])
 
   return (
     // lg 以下收起侧栏为抽屉，避免窄屏被 w-64 侧栏挤占主内容
@@ -217,52 +236,84 @@ export function NavigationContent({ navigationData, siteData }: NavigationConten
           <div className="space-y-6">
             <FeaturedProjects siteData={siteData} />
 
-            <div className="flex items-center gap-3 pt-2">
-              <h2 className="text-base font-medium tracking-tight">教学资源导航</h2>
-              <div className="h-px flex-1 bg-border" />
-            </div>
+            <section aria-labelledby="resources-heading" className="pt-2">
+              <div className="mb-1 flex items-center gap-3">
+                <h2 id="resources-heading" className="text-base font-medium tracking-tight">
+                  教学资源导航
+                </h2>
+                <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-medium text-secondary-foreground">
+                  {navigationData.navigationItems.reduce(
+                    (sum, category) =>
+                      sum +
+                      (category.items || []).filter((item) => item.enabled !== false).length +
+                      (category.subCategories || []).reduce(
+                        (n, sub) =>
+                          n + (sub.items || []).filter((item) => item.enabled !== false).length,
+                        0,
+                      ),
+                    0,
+                  )}{' '}
+                  个站点
+                </span>
+                <div className="h-px flex-1 bg-border" />
+                <button
+                  type="button"
+                  onClick={() => setShowResources((value) => !value)}
+                  className="shrink-0 rounded-md border px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:border-foreground/20 hover:text-foreground"
+                >
+                  {showResources ? '收起' : '展开'}
+                </button>
+              </div>
+              <p className="mb-3 text-sm text-muted-foreground">
+                精选的备课、出题、课堂互动与效率工具，按用途分组；点开后再浏览具体站点。
+              </p>
 
-            {navigationData.navigationItems.map((category) => (
-              <section key={category.id} id={category.id} className="scroll-m-16">
-                <div className="space-y-4">
-                  <h2 className="text-base font-medium tracking-tight">
-                    {category.title}
-                  </h2>
+              {showResources && (
+                <div className="space-y-6">
+                  {navigationData.navigationItems.map((category) => (
+                    <section key={category.id} id={category.id} className="scroll-m-16">
+                      <div className="space-y-4">
+                        <h2 className="text-base font-medium tracking-tight">
+                          {category.title}
+                        </h2>
 
-                  {/* 一级分类下直接挂载的站点 */}
-                  {category.items && category.items.filter((item) => item.enabled !== false).length > 0 && (
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                      {category.items.filter((item) => item.enabled !== false).map((item) => (
-                        <NavigationCard key={item.id} item={item} siteConfig={siteData} />
-                      ))}
-                    </div>
-                  )}
+                        {/* 一级分类下直接挂载的站点 */}
+                        {category.items && category.items.filter((item) => item.enabled !== false).length > 0 && (
+                          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                            {category.items.filter((item) => item.enabled !== false).map((item) => (
+                              <NavigationCard key={item.id} item={item} siteConfig={siteData} />
+                            ))}
+                          </div>
+                        )}
 
-                  {/* 二级分类及其站点 */}
-                  {category.subCategories && category.subCategories.length > 0 &&
-                    category.subCategories
-                      .filter((subCategory) => subCategory.enabled !== false)
-                      .map((subCategory) => {
-                        const visibleItems = (subCategory.items || []).filter(
-                          (item) => item.enabled !== false
-                        )
-                        if (visibleItems.length === 0) return null
-                        return (
-                      <div key={subCategory.id} id={subCategory.id} className="space-y-3">
-                        <h3 className="text-sm font-medium text-muted-foreground">
-                          {subCategory.title}
-                        </h3>
-                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                          {visibleItems.map((item) => (
-                            <NavigationCard key={item.id} item={item} siteConfig={siteData} />
-                          ))}
-                        </div>
+                        {/* 二级分类及其站点 */}
+                        {category.subCategories && category.subCategories.length > 0 &&
+                          category.subCategories
+                            .filter((subCategory) => subCategory.enabled !== false)
+                            .map((subCategory) => {
+                              const visibleItems = (subCategory.items || []).filter(
+                                (item) => item.enabled !== false
+                              )
+                              if (visibleItems.length === 0) return null
+                              return (
+                            <div key={subCategory.id} id={subCategory.id} className="space-y-3">
+                              <h3 className="text-sm font-medium text-muted-foreground">
+                                {subCategory.title}
+                              </h3>
+                              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                                {visibleItems.map((item) => (
+                                  <NavigationCard key={item.id} item={item} siteConfig={siteData} />
+                                ))}
+                              </div>
+                            </div>
+                              )
+                            })}
                       </div>
-                        )
-                      })}
+                    </section>
+                  ))}
                 </div>
-              </section>
-            ))}
+              )}
+            </section>
           </div>
         </div>
         {/* 页脚 */}

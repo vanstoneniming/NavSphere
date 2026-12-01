@@ -24,11 +24,14 @@ export function Sidebar({ className, navigationData, siteInfo, onClose }: Sideba
 
 
   const scrollToSection = (id: string) => {
+    // 首页的导航区默认折叠：交给页面展开后再定位；找不到节点时退化为事件
     const element = document.getElementById(id)
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' })
-      onClose?.()
+    } else {
+      window.dispatchEvent(new CustomEvent('navsphere:scroll-to', { detail: { id } }))
     }
+    onClose?.()
   }
 
   const handleCategoryClick = (categoryId: string) => {
