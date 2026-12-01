@@ -1,0 +1,86 @@
+{
+  "projects": [
+    {
+      "id": "yun-growth",
+      "name": "云栈成长手册",
+      "url": "https://yun.tihe.cc",
+      "domain": "yun.tihe.cc",
+      "summary": "记录学生成长轨迹的校本平台，Web 端与小程序端数据打通，班主任日常记录、阶段汇总一处完成。",
+      "highlights": ["成长记录", "小程序端", "班级汇总"],
+      "platforms": ["Web", "微信小程序"],
+      "status": "online",
+      "accent": "teal"
+    },
+    {
+      "id": "zhixue-tiku",
+      "name": "智学题库",
+      "url": "https://ti.video",
+      "domain": "ti.video",
+      "summary": "中学多学科试题与试卷资源库，微信小程序「智教云栈」承担在线答题与作业布置，老师发题、学生作答、自动汇总。",
+      "highlights": ["在线答题", "作业布置", "试题检索"],
+      "platforms": ["Web", "微信小程序"],
+      "status": "online",
+      "accent": "indigo"
+    },
+    {
+      "id": "score-stats",
+      "name": "极简成绩统计",
+      "url": "https://count.mingzi.net",
+      "domain": "count.mingzi.net",
+      "summary": "成绩录入后即刻生成一分两率、班级对比与学生个人成绩条，减少手动排版的重复劳动。",
+      "highlights": ["一分两率", "成绩小条", "班级对比"],
+      "platforms": ["Web"],
+      "status": "online",
+      "accent": "amber"
+    },
+    {
+      "id": "ke-video",
+      "name": "课例汇学",
+      "url": "https://ke.video",
+      "domain": "ke.video",
+      "summary": "精品课例聚合：视频嵌入 B 站分享，点击纪要的标题或要点自动跳转到对应讲解片段，配套课件、教案、学案一并呈现。后续将和题库打通，按知识点与标签做关联。",
+      "highlights": ["纪要跳转", "课件教案", "知识点关联"],
+      "platforms": ["Web", "即将上线"],
+      "status": "soon",
+      "accent": "rose"
+    }
+  ],
+  "channels": [
+    {
+      "id": "wechat",
+      "name": "微信公众号",
+      "handle": "智教云栈",
+      "url": "",
+      "frequency": "活跃更新",
+      "summary": "技术类文章、最新研究成果、网站更新发布，以及深加工的教学内容；近期主推初中英语、地理、道法等学科的图文纪要，素材来自国家云平台精品课与新课标课例。",
+      "kind": "qrcode"
+    },
+    {
+      "id": "bilibili",
+      "name": "哔哩哔哩",
+      "handle": "智教云栈",
+      "url": "https://space.bilibili.com/318005018",
+      "frequency": "高频更新",
+      "summary": "投递课例视频，配字幕与纪要简介，和课例汇学打通；点开视频即可跳转到对应知识点讲解。",
+      "kind": "link"
+    },
+    {
+      "id": "xiaohongshu",
+      "name": "小红书",
+      "handle": "智教云栈",
+      "url": "https://www.xiaohongshu.com/user/profile/5d49126b0000000010035cc0",
+      "frequency": "低频更新",
+      "summary": "同步部分图文内容与教学资源，作为辅助分发渠道。",
+      "kind": "link"
+    },
+    {
+      "id": "douyin",
+      "name": "抖音",
+      "handle": "智教云栈",
+      "url": "https://www.iesdouyin.com/share/user/MS4wLjABAAAAETAnyTl2j7BXlX2ERa5NIiMV7otdtp67qpdfucuyvOI",
+      "frequency": "低频更新",
+      "summary": "课例切片与教学片段的分发窗口，更新较少。",
+      "kind": "link"
+    }
+  ]
+}

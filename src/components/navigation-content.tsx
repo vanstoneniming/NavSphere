@@ -8,6 +8,7 @@ import { Sidebar } from '@/components/sidebar'
 import { SearchBar } from '@/components/search-bar'
 import { ModeToggle } from '@/components/mode-toggle'
 import { Footer } from '@/components/footer'
+import { FeaturedProjects } from '@/components/featured-projects'
 import { Github, Puzzle, Send, FileText } from 'lucide-react'
 import { Button } from "@/registry/new-york/ui/button"
 import Link from 'next/link'
@@ -214,6 +215,13 @@ export function NavigationContent({ navigationData, siteData }: NavigationConten
 
         <div className="px-3 sm:px-6 py-3 sm:py-6">
           <div className="space-y-6">
+            <FeaturedProjects siteData={siteData} />
+
+            <div className="flex items-center gap-3 pt-2">
+              <h2 className="text-base font-medium tracking-tight">教学资源导航</h2>
+              <div className="h-px flex-1 bg-border" />
+            </div>
+
             {navigationData.navigationItems.map((category) => (
               <section key={category.id} id={category.id} className="scroll-m-16">
                 <div className="space-y-4">
