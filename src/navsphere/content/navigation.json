@@ -123,7 +123,7 @@
         },
         {
           "id": "item-1786853027323",
-          "enabled": true,
+          "enabled": false,
           "title": "刷题实验室",
           "href": "https://www.xuexilab.cn/library/subjects",
           "description": "分学科练习与题库浏览，适合课后刷题巩固。",
@@ -199,7 +199,7 @@
         {
           "id": "item-1789100000007",
           "title": "笔顺网",
-          "href": "https://www.bishunw.com/",
+          "href": "http://www.bishunw.com/",
           "description": "汉字笔顺笔画查询与书写动画演示，适合低年级识字与写字教学。",
           "longDescription": "## 简介\n**笔顺网**提供汉字笔顺、笔画查询与书写动画演示，帮助低年级学生掌握正确书写顺序。\n\n## 核心能力\n- 笔顺 / 笔画查询\n- 书写动画演示\n- 适合语文写字课投屏\n\n## 教师怎么用\n识字课投屏演示难写字；也可让学生课后自查笔顺。\n\n## 使用提示\n以教育部规范笔顺为依据时，请抽查与教材是否一致。\n\n---\n\n### 参考文献与版权声明\n1. [笔顺网](https://www.bishunw.com/) — 官方站点\n\n> 本页介绍由**智教云站**编辑整理，系对公开资料的综述转述，非原文照搬；相关商标、产品名称及原创内容版权归各权利人所有。AI 生成内容请教师自行核验后用于教学。引用如有更新，以官方网站与最新公开资料为准。",
           "icon": "https://www.google.com/s2/favicons?sz=128&domain=www.bishunw.com",
@@ -221,7 +221,7 @@
         {
           "id": "item-1789100000009",
           "title": "音标翻译工具",
-          "href": "https://www.yinbiao5.com/18.html",
+          "href": "https://www.yinbiao5.com/",
           "description": "英语单词/句子批量转音标，辅助发音教学与词汇表制作。",
           "longDescription": "## 简介\n该工具支持将英语单词或句子批量转换成音标，方便英语教师制作词汇表与发音练习材料。\n\n## 核心能力\n- 单词 / 句子转音标\n- 批量处理\n- 适合词汇教学备课\n\n## 教师怎么用\n导出单元词汇后批量转音标，粘贴进学案；课堂上结合跟读。\n\n## 使用提示\n英美音标体系可能不同，请与教材标注体系统一。\n\n---\n\n### 参考文献与版权声明\n1. [音标翻译工具](https://www.yinbiao5.com/18.html) — 音标网\n\n> 本页介绍由**智教云站**编辑整理，系对公开资料的综述转述，非原文照搬；相关商标、产品名称及原创内容版权归各权利人所有。AI 生成内容请教师自行核验后用于教学。引用如有更新，以官方网站与最新公开资料为准。",
           "icon": "https://www.google.com/s2/favicons?sz=128&domain=www.yinbiao5.com",
@@ -263,7 +263,7 @@
           "href": "https://www.hzdianyu.cn/problems/lesson/7c8c9589-43e5-4663-b3f5-f3c679483577",
           "description": "可视化解析几何课程与互动练习平台。",
           "icon": "https://www.hzdianyu.cn/favicon.ico",
-          "enabled": true,
+          "enabled": false,
           "longDescription": "## 简介\n**解析几何互动学习**提供可视化解析几何课程与互动练习，把方程、曲线与图像关系动态呈现，降低抽象代数几何的理解门槛。\n\n## 核心能力\n- 解析几何可视化课程\n- 互动练习与图像联动\n- 适合高中解析几何单元\n\n## 教师怎么用\n讲解圆锥曲线、直线与圆时投屏演示；布置对应互动练习作为课后巩固。\n\n## 使用提示\n具体课程包以链接内课时为准。\n\n---\n\n### 参考文献与版权声明\n1. [解析几何互动学习](https://www.hzdianyu.cn/problems/lesson/7c8c9589-43e5-4663-b3f5-f3c679483577) — 课程入口\n\n> 本页介绍由**智教云站**编辑整理，系对公开资料的综述转述，非原文照搬；相关商标、产品名称及原创内容版权归各权利人所有。AI 生成内容请教师自行核验后用于教学。引用如有更新，以官方网站与最新公开资料为准。"
         },
         {
@@ -496,7 +496,7 @@
           "longDescription": "## 简介\n**铜匠实验室（Tongjiang Lab）**把高中物理、化学、生物、地理中的知识做成可操作、可观察的三维场景，强调降低使用门槛：打开即可按「下一步」讲课，也支持下载单个 HTML 断网投屏，或嵌入学校站点。\n\n## 核心能力\n- 覆盖物 / 化 / 生 / 地多门课件（官网称约 50+ 门量级，持续更新）\n- 真·3D 拖动旋转，不是录播视频；参数可调观察规律\n- 单文件下载、嵌入代码、教材原值与课件设定可追溯\n- 开源仓库便于开发者研究 Web 3D 教学内容组织方式\n\n## 教师怎么用\n课堂演示选用与本节课对应的课件（如磁场中带电粒子、热力环流、酶活性等）；先预加载再投屏。学生端可作为课本外的辅助探究。\n\n## 使用提示\n课件按 **CC BY-NC 4.0**（内含 three.js 为 MIT）；教学示意会简化比例与颜色，数值出处见各课事实表。依据普通高中课标与人教版教材编写，与出版社无隶属关系。\n\n---\n\n### 参考文献与版权声明\n1. [铜匠实验室](https://lab.tongjiang.app/) — 在线体验\n2. [tongjiang-lab](https://github.com/smithjohn78390/tongjiang-lab) — GitHub 开源仓库\n3. [关于 · 铜匠实验室](https://lab.tongjiang.app/about/) — 作者与授权说明\n\n\n> 本页介绍由**智教云站**编辑整理，系对公开资料的综述转述，非原文照搬；相关商标、产品名称及原创内容版权归各权利人所有。AI 生成内容请教师自行核验后用于教学。引用如有更新，以官方网站与最新公开资料为准。",
           "icon": "https://www.google.com/s2/favicons?sz=128&domain=lab.tongjiang.app",
           "useDefaultIcon": true,
-          "enabled": true,
+          "enabled": false,
           "tags": [
             "高中",
             "3D",
@@ -833,14 +833,14 @@
               "description": "优啦云旗下 AI 应用，支持教学评价与智能批阅相关场景。",
               "icon": "https://www.google.com/s2/favicons?sz=128&domain=ai.youlacloud.com",
               "useDefaultIcon": true,
-              "enabled": true,
+              "enabled": false,
               "tags": [],
               "longDescription": "## 简介\n**优评 AI** 面向教学评价与智能批阅相关场景，帮助教师起草评语、评价量表或作业反馈要点，提升过程性评价效率。\n\n## 核心能力\n- 教学评价文案辅助\n- 批阅 / 点评类支持（视版本）\n- 适合过程性评价探索\n\n## 教师怎么用\n用其生成评语初稿后，必须结合学生真实表现改写，避免千人一面。\n\n\n## 补充建议\n评语可按“优点—建议—期望”三段式改写，并控制每生差异化关键词。\n\n## 使用提示\n上传学生作业需符合学校数据安全规定；评价结果最终责任在教师。\n\n---\n\n### 参考文献与版权声明\n1. [优评 AI](https://ai.youlacloud.com/) — 官方站点\n\n> 本页介绍由**智教云站**编辑整理，系对公开资料的综述转述，非原文照搬；相关商标、产品名称及原创内容版权归各权利人所有。AI 生成内容请教师自行核验后用于教学。引用如有更新，以官方网站与最新公开资料为准。"
             },
             {
               "id": "item-1789000000021",
               "title": "九本书智能平台",
-              "href": "https://gpt.bmtribe.com/web/",
+              "href": "https://gpt.bmtribe.com/",
               "description": "面向教育场景的智能平台，聚合备课与学习辅助能力。",
               "icon": "https://www.google.com/s2/favicons?sz=128&domain=gpt.bmtribe.com",
               "useDefaultIcon": true,
@@ -926,7 +926,7 @@
             {
               "id": "item-1789000000026",
               "title": "习题AI小助手",
-              "href": "https://www.xtai2026.com/",
+              "href": "http://www.xtai2026.com/",
               "description": "面向习题讲解与练习的 AI 小助手，辅助学生理解与巩固。",
               "icon": "https://www.google.com/s2/favicons?sz=128&domain=www.xtai2026.com",
               "useDefaultIcon": true,
@@ -974,7 +974,7 @@
               "description": "个性化数学学习视频平台，按进度生成讲解内容。",
               "icon": "https://www.google.com/s2/favicons?sz=128&domain=app.gatekeep.ai",
               "useDefaultIcon": true,
-              "enabled": true,
+              "enabled": false,
               "tags": [],
               "longDescription": "## 简介\n**Gatekeep** 面向数学学习场景，提供个性化视频讲解能力：根据学习进度组织或生成讲解内容，让学生按需复习薄弱知识点，减少“一刀切”看整课视频的时间浪费。\n\n## 核心能力\n- 个性化数学视频学习路径\n- 进度导向的讲解组织\n- 适合补差、自学与错题巩固\n\n## 教师怎么用\n诊断学情后，把对应专题视频作为分层作业；课堂上仍以教师提问与板演为主，视频只作课后支架。\n\n## 使用提示\n海外产品请确认访问方式、账号年龄限制与订阅费用；注意学生隐私合规。\n\n---\n\n### 参考文献与版权声明\n1. [Gatekeep](https://app.gatekeep.ai/) — 官方站点\n\n> 本页介绍由**智教云站**编辑整理，系对公开资料的综述转述，非原文照搬；相关商标、产品名称及原创内容版权归各权利人所有。AI 生成内容请教师自行核验后用于教学。引用如有更新，以官方网站与最新公开资料为准。"
             },
@@ -985,7 +985,7 @@
               "description": "微软英语写作辅助工具，提供写作评改与表达建议。",
               "icon": "https://www.google.com/s2/favicons?sz=128&domain=aimwriting.mtutor.engkoo.com",
               "useDefaultIcon": true,
-              "enabled": true,
+              "enabled": false,
               "tags": [],
               "longDescription": "## 简介\n**微软爱写作（Aim Writing）** 是微软面向英语写作的评改辅助工具，可对学生作文给出表达与结构层面的建议，服务于英语写作课的修改环节。\n\n## 核心能力\n- 英语写作自动反馈\n- 句式与篇章建议\n- 适合作文修改训练\n\n## 教师怎么用\n要求学生先自改两轮再交教师面批；把 AI 意见当作 checklist，而非分数。\n\n\n## 补充建议\n建议限定使用环节为“修改课”，初稿仍须学生独立完成以保障写作真实性。\n\n## 使用提示\n服务可用性随微软产品策略变化；注意学生作文隐私。\n\n---\n\n### 参考文献与版权声明\n1. [微软爱写作](http://aimwriting.mtutor.engkoo.com/) — 微软相关入口\n\n> 本页介绍由**智教云站**编辑整理，系对公开资料的综述转述，非原文照搬；相关商标、产品名称及原创内容版权归各权利人所有。AI 生成内容请教师自行核验后用于教学。引用如有更新，以官方网站与最新公开资料为准。"
             },
@@ -1170,7 +1170,7 @@
               "description": "商汤 AI 智能助手家族，覆盖写作、编程与办公场景。",
               "icon": "https://www.google.com/s2/favicons?sz=128&domain=raccoon.sensetime.com",
               "useDefaultIcon": true,
-              "enabled": true,
+              "enabled": false,
               "tags": [],
               "longDescription": "## 简介\n**商汤小浣熊（Raccoon）** 是商汤科技的 AI 助手产品线，覆盖写作、编程与办公辅助，信息科技教师可用于示例代码讲解与文档草稿。\n\n## 核心能力\n- 多场景 AI 助手\n- 写作与编程辅助\n- 适合信息科技 / 综合实践\n\n## 教师怎么用\n课堂演示“提出需求→生成代码→运行纠错”的完整过程，强调审查与安全。\n\n\n## 补充建议\n代码示例运行前检查是否含网络请求或隐私权限，课堂演示用沙箱环境更佳。\n\n## 使用提示\n登录方式与子产品名称以商汤当前页面为准。\n\n---\n\n### 参考文献与版权声明\n1. [商汤小浣熊](https://raccoon.sensetime.com/) — 商汤科技\n\n> 本页介绍由**智教云站**编辑整理，系对公开资料的综述转述，非原文照搬；相关商标、产品名称及原创内容版权归各权利人所有。AI 生成内容请教师自行核验后用于教学。引用如有更新，以官方网站与最新公开资料为准。"
             },
@@ -1505,7 +1505,7 @@
           "longDescription": "## 简介\n**腾讯交互翻译 TranSmart**提供交互式翻译体验，方便教师阅读英文资料、网页与文档时对照理解。\n\n## 核心能力\n- 交互翻译与对照\n- 适合外文资料备课\n- 提升阅读效率\n\n## 教师怎么用\n阅读英文课例或论文时对照翻译；最终引用请核对原文。\n\n## 使用提示\n翻译结果需人工审校，尤其是专业术语。\n\n---\n\n### 参考文献与版权声明\n1. [腾讯交互翻译](https://transmart.qq.com/zh-CN/index) — 腾讯\n\n> 本页介绍由**智教云站**编辑整理，系对公开资料的综述转述，非原文照搬；相关商标、产品名称及原创内容版权归各权利人所有。AI 生成内容请教师自行核验后用于教学。引用如有更新，以官方网站与最新公开资料为准。",
           "icon": "https://www.google.com/s2/favicons?sz=128&domain=transmart.qq.com",
           "useDefaultIcon": true,
-          "enabled": true,
+          "enabled": false,
           "tags": []
         },
         {
