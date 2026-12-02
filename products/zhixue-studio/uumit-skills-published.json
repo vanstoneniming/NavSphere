@@ -1,0 +1,20 @@
+[
+  {
+    "name": "课程视频加工｜转写·字幕·切片·题库",
+    "id": "6d7213ee-48c7-4dd1-8f75-c69968fc99db",
+    "status": "active",
+    "audit_status": "approved",
+    "ut_price": "1200.00",
+    "pricing_model": "fixed",
+    "delivery_hours": 72
+  },
+  {
+    "name": "试题加工｜录入·结构化·清洗·Excel/JSON",
+    "id": "878f5eea-6c00-41f9-954b-1b4c6afea820",
+    "status": "active",
+    "audit_status": "approved",
+    "ut_price": "2000",
+    "pricing_model": "fixed",
+    "delivery_hours": 72
+  }
+]
