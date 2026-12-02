@@ -1,0 +1,32 @@
+[
+  {
+    "name": "课程视频加工｜转写·字幕·切片·题库",
+    "id": "6d7213ee-48c7-4dd1-8f75-c69968fc99db",
+    "cover_url": "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/0512f8b1d3434a13.png",
+    "images": [
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/0512f8b1d3434a13.png"
+    ],
+    "status": "active",
+    "audit_status": "approved"
+  },
+  {
+    "name": "教辅扫描件转 Word + 投屏 PPT",
+    "id": "e4b76eba-5448-43ad-a29c-c24942c145dd",
+    "cover_url": "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/82ff61aaf9cb4150.png",
+    "images": [
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/82ff61aaf9cb4150.png"
+    ],
+    "status": "active",
+    "audit_status": "approved"
+  },
+  {
+    "name": "试题加工｜录入·结构化·清洗·Excel/JSON",
+    "id": "878f5eea-6c00-41f9-954b-1b4c6afea820",
+    "cover_url": "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/d4c13a4ba3ca4ab7.png",
+    "images": [
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/d4c13a4ba3ca4ab7.png"
+    ],
+    "status": "active",
+    "audit_status": "approved"
+  }
+]
