@@ -21,6 +21,8 @@ interface Project {
   status: 'online' | 'soon'
   accent: string
   tools?: ProjectTool[]
+  /** 快捷入口分组的标题，缺省用「教师工具」 */
+  toolsLabel?: string
 }
 
 interface Channel {
@@ -80,7 +82,7 @@ function ToolRow({ project }: { project: Project }) {
   return (
     <div className="mb-3 rounded-lg bg-muted/50 p-2">
       <div className="mb-1 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
-        教师工具
+        {project.toolsLabel ?? '教师工具'}
       </div>
       <div className="flex flex-wrap gap-1">
         {project.tools.map((tool) => (
@@ -118,12 +120,12 @@ export function FeaturedProjects({ siteData }: { siteData: SiteConfig }) {
               开发与运维的项目
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              面向一线教学场景自研并长期维护，覆盖成长记录、题库答题、成绩统计与课例学习。
+              面向一线教学场景自研并长期维护，覆盖成长记录、题库答题、成绩统计、课例学习与英语听说读写。
             </p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {projects.map((project) => {
             const accent = accentOf(project.accent)
             const isSoon = project.status === 'soon'

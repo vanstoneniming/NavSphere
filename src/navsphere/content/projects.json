@@ -102,6 +102,51 @@
       ],
       "status": "soon",
       "accent": "rose"
+    },
+    {
+      "id": "tingduba-english",
+      "name": "听读吧",
+      "url": "https://tingduba.com",
+      "domain": "tingduba.com",
+      "summary": "初中英语课堂学习平台：课本单词同屏对战、6346 本分级读物与外刊精读、错题本与班级账号体系。前身是「单词 PK」原型，与听读 App 共用账号，免登录即可开赛。",
+      "highlights": [
+        "单词对战",
+        "分级阅读",
+        "错题管理"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "status": "online",
+      "accent": "slate",
+      "tools": [
+        {
+          "name": "单词对战",
+          "path": "/pk.html",
+          "desc": "同屏分区对战、单人练习、人机对战，免登录开赛"
+        },
+        {
+          "name": "分级阅读",
+          "path": "/reader.html",
+          "desc": "6300+ 本分级读物、外刊、VOA/AOL，点读与倍速"
+        },
+        {
+          "name": "教师端",
+          "path": "/teacher.html",
+          "desc": "班级学生、发起 PK、学习数据、自定义词表"
+        },
+        {
+          "name": "学生端",
+          "path": "/student.html",
+          "desc": "错题本、听读数据、强化训练"
+        },
+        {
+          "name": "平台管理",
+          "path": "/admin.html",
+          "desc": "全站统计、推送、账号与教师审核、角色权限"
+        }
+      ],
+      "toolsLabel": "模块入口"
     }
   ],
   "channels": [
