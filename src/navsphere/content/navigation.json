@@ -449,10 +449,10 @@
         {
           "id": "item-1789400000006",
           "title": "Stellarium Web",
-          "href": "https://stellarium-web.org/",
+          "href": "https://stellarium.com/sky/",
           "description": "网页版星空模拟：拖动天空、搜索天体与星座，适合查今夜可见天象。",
-          "longDescription": "## 简介\n**Stellarium Web**是基于 Stellarium 的网页天文馆：可拖动天空、搜索天体、查看星座与行星位置，适合快速查询“今晚头顶有什么”。\n\n## 核心能力\n- 浏览器星空模拟与天体搜索\n- 星座、行星位置可视化\n- 无需安装即可临时查星空\n\n## 教师怎么用\n布置观察作业前先用网页版演示方位与高度；认真观测可推荐桌面版 Stellarium。\n\n## 使用提示\n官方曾标为 Beta，偶发兼容问题不奇怪；以 [stellarium-web.org](https://stellarium-web.org/) 当前状态为准。\n\n---\n\n### 参考文献与版权声明\n1. [Stellarium Web](https://stellarium-web.org/) — 网页版入口\n2. [5个少见但上头的免费天文网站](https://mp.weixin.qq.com/s/woJYqxMfhJgkx5hNx9u3_w) — 微信公众号「人间随机录」（发现来源）\n\n\n> 本页介绍由**智教云站**编辑整理，系对公开资料的综述转述，非原文照搬；相关商标、产品名称及原创内容版权归各权利人所有。AI 生成内容请教师自行核验后用于教学。引用如有更新，以官方网站与最新公开资料为准。",
-          "icon": "https://www.google.com/s2/favicons?sz=128&domain=stellarium-web.org",
+          "longDescription": "## 简介\n**Stellarium Web**是基于 Stellarium 的网页天文馆：可拖动天空、搜索天体、查看星座与行星位置，适合快速查询“今晚头顶有什么”。\n\n## 核心能力\n- 浏览器星空模拟与天体搜索\n- 星座、行星位置可视化\n- 无需安装即可临时查星空\n\n## 教师怎么用\n布置观察作业前先用网页版演示方位与高度；认真观测可推荐桌面版 Stellarium。\n\n## 使用提示\n官方曾标为 Beta，偶发兼容问题不奇怪；以 [stellarium.com](https://stellarium.com/sky/) 当前状态为准。\n\n---\n\n### 参考文献与版权声明\n1. [Stellarium Web](https://stellarium.com/sky/) — 网页版入口\n2. [5个少见但上头的免费天文网站](https://mp.weixin.qq.com/s/woJYqxMfhJgkx5hNx9u3_w) — 微信公众号「人间随机录」（发现来源）\n\n\n> 本页介绍由**智教云站**编辑整理，系对公开资料的综述转述，非原文照搬；相关商标、产品名称及原创内容版权归各权利人所有。AI 生成内容请教师自行核验后用于教学。引用如有更新，以官方网站与最新公开资料为准。",
+          "icon": "https://www.google.com/s2/favicons?sz=128&domain=stellarium.com",
           "useDefaultIcon": true,
           "enabled": true,
           "tags": [
@@ -622,7 +622,7 @@
               "description": "青少年编程与创客学习社区，支持图形化编程与作品分享。",
               "icon": "https://www.google.com/s2/favicons?sz=128&domain=www.aerfaying.com",
               "useDefaultIcon": true,
-              "enabled": true,
+              "enabled": false,
               "tags": [],
               "longDescription": "## 简介\n**阿儿法营** 是青少年编程与创客社区，支持图形化编程与作品分享，常见于中小学编程社团、信息科技拓展课与科创活动展示。\n\n## 核心能力\n- 图形化编程创作\n- 作品发布与社区交流\n- 适合兴趣课与竞赛选拔展示\n\n## 教师怎么用\n统一课堂主题后让学生完成作品并分享链接；组织互评关注创意与问题解决过程。\n\n\n## 补充建议\n作品分享前检查是否含个人隐私；课堂展示可设置“创意 / 完成度 / 协作”简易量表。\n\n## 使用提示\n遵守未成年人隐私与社区规范；课堂账号建议由教师统筹。\n\n---\n\n### 参考文献与版权声明\n1. [阿儿法营](https://www.aerfaying.com/) — 官方站点\n\n> 本页介绍由**智教云站**编辑整理，系对公开资料的综述转述，非原文照搬；相关商标、产品名称及原创内容版权归各权利人所有。AI 生成内容请教师自行核验后用于教学。引用如有更新，以官方网站与最新公开资料为准。"
             },
@@ -1639,9 +1639,9 @@
         {
           "id": "item-1789300000002",
           "title": "VoiceStudio",
-          "href": "https://github.com/debpalash/VoiceStudio",
+          "href": "https://github.com/VoiceStudio-Labs/VoiceStudio",
           "description": "开源语音制作桌面工具：克隆/设计声音、视频配音、转录与有声书工作流。",
-          "longDescription": "## 简介\n**VoiceStudio** 是语音制作桌面应用，支持声音克隆、声音设计、视频配音、转录和有声书等流程，可本地下载模型运行，也可连接远程服务。\n\n## 核心能力\n- 文案转语音、音频处理与视频配音\n- 多引擎/多语言能力（语音与转录引擎需分开看）\n- 本地模型或可选远程后端\n\n## 教师怎么用\n可为微课、课件旁白生成试听稿；公开使用合成语音应按规范标识。克隆他人声音必须获本人许可。\n\n## 使用提示\n应用代码为 AGPL-3.0，但默认 OmniVoice 等预训练模型可能为非商业许可（如 CC-BY-NC），**不能**因“开源”直接用于商业配音。Intel Mac 等环境限制见官方文档；算力与模型存储需本机承担。\n\n---\n\n### 参考文献与版权声明\n1. [VoiceStudio](https://github.com/debpalash/VoiceStudio) — GitHub 官方仓库\n2. [6个开源工具：做PPT、配音、画图，按需替代](https://mp.weixin.qq.com/s/MYfSvT2AFlJgq-4vdt9w9A) — 微信公众号「硅基铁匠」（工具发现来源）\n\n> 本页介绍由**智教云站**编辑整理，系对公开资料的综述转述，非原文照搬；相关商标、产品名称及原创内容版权归各权利人所有。开源项目以仓库 LICENSE 为准；模型调用、算力与第三方数据可能另计费用。引用如有更新，以官方仓库与文档为准。",
+          "longDescription": "## 简介\n**VoiceStudio** 是语音制作桌面应用，支持声音克隆、声音设计、视频配音、转录和有声书等流程，可本地下载模型运行，也可连接远程服务。\n\n## 核心能力\n- 文案转语音、音频处理与视频配音\n- 多引擎/多语言能力（语音与转录引擎需分开看）\n- 本地模型或可选远程后端\n\n## 教师怎么用\n可为微课、课件旁白生成试听稿；公开使用合成语音应按规范标识。克隆他人声音必须获本人许可。\n\n## 使用提示\n应用代码为 AGPL-3.0，但默认 OmniVoice 等预训练模型可能为非商业许可（如 CC-BY-NC），**不能**因“开源”直接用于商业配音。Intel Mac 等环境限制见官方文档；算力与模型存储需本机承担。\n\n---\n\n### 参考文献与版权声明\n1. [VoiceStudio](https://github.com/VoiceStudio-Labs/VoiceStudio) — GitHub 官方仓库\n2. [6个开源工具：做PPT、配音、画图，按需替代](https://mp.weixin.qq.com/s/MYfSvT2AFlJgq-4vdt9w9A) — 微信公众号「硅基铁匠」（工具发现来源）\n\n> 本页介绍由**智教云站**编辑整理，系对公开资料的综述转述，非原文照搬；相关商标、产品名称及原创内容版权归各权利人所有。开源项目以仓库 LICENSE 为准；模型调用、算力与第三方数据可能另计费用。引用如有更新，以官方仓库与文档为准。",
           "icon": "https://www.google.com/s2/favicons?sz=128&domain=github.com",
           "useDefaultIcon": true,
           "enabled": true,
