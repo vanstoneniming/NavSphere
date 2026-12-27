@@ -147,7 +147,6 @@ AUTH_SECRET=使用以下命令生成:
    - GITHUB_BRANCH
    - NEXTAUTH_URL (设置为你的域名)
    - AUTH_SECRET
-   - GA_ID (可选，Google Analytics ID)
 5. 部署项目
 
 ## 环境变量
@@ -162,7 +161,6 @@ GITHUB_CLIENT_SECRET=your-github-secret
 GITHUB_OWNER=your-github-username
 GITHUB_REPO=your-repo-name
 GITHUB_BRANCH=main
-GA_ID=your-google-analytics-id
 ```
 
 ## 开发

@@ -5,8 +5,8 @@ import { Toaster } from "@/components/ui/toaster"
 import { ThemeToggle } from '@/components/theme-toggle'
 import { Providers } from '@/components/providers'
 import type { Metadata } from 'next'
-import Script from 'next/script'
 import { Inter } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/next'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -30,34 +30,8 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  const gaId = process.env.GA_ID
-
   return (
     <html lang="zh-CN" suppressHydrationWarning className={inter.variable}>
-      <head>
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
-        {/* Google Analytics */}
-        {gaId && (
-          <>
-            <Script
-              strategy="afterInteractive"
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-            />
-            <Script
-              id="google-analytics"
-              strategy="afterInteractive"
-              dangerouslySetInnerHTML={{
-                __html: `
-                  window.dataLayer = window.dataLayer || [];
-                  function gtag(){dataLayer.push(arguments);}
-                  gtag('js', new Date());
-                  gtag('config', '${gaId}');
-                `,
-              }}
-            />
-          </>
-        )}
-      </head>
       <body suppressHydrationWarning>
         <ThemeProvider
           attribute="class"
@@ -69,6 +43,7 @@ export default function RootLayout({
             {children}
           </Providers>
           <Toaster />
+          <Analytics />
         </ThemeProvider>
       </body>
     </html>
