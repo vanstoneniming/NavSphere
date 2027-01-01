@@ -38,6 +38,14 @@ const nextConfig = {
         destination: '/reports/superboard2pptx.html'
       },
       {
+        source: '/reports/game-anything',
+        destination: '/reports/game-anything.html'
+      },
+      {
+        source: '/games/contour-quest',
+        destination: '/games/contour-quest.html'
+      },
+      {
         source: '/api/auth/:path*',
         destination: '/api/auth/:path*'
       },
