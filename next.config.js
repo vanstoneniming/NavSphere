@@ -34,6 +34,10 @@ const nextConfig = {
         destination: '/nav-links-check.html'
       },
       {
+        source: '/reports/superboard2pptx',
+        destination: '/reports/superboard2pptx.html'
+      },
+      {
         source: '/api/auth/:path*',
         destination: '/api/auth/:path*'
       },

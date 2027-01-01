@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>superboard2pptx 研究报告</title>
+<meta name="description" content="superboard2pptx 代码研究报告：把国家中小学智慧教育平台 .superboard 课件包转成可编辑 PPTX 的单文件 Python 工具，878 行源码通读 + 11 类功能本地实测。">
+<style>
+  :root {
+    --bg: #f6f7f7;
+    --ink: #171a1c;
+    --ink-2: #46504f;
+    --ink-3: #6f7878;
+    --rule: #d9dedd;
+    --rule-soft: #e6e9e8;
+    --accent: #0f766e;
+    --code-bg: #eef1f0;
+    --measure: 65ch;
+    --canvas: 1180px;
+    --nav-width: clamp(200px, 17vw, 240px);
+    --gutter: clamp(16px, 4vw, 48px);
+    --sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+    --mono: "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: var(--nav-width) minmax(0, 1fr);
+    min-height: 100vh;
+    max-width: 1520px;
+    margin-inline: auto;
+  }
+  .sidebar {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    overflow-y: auto;
+    border-right: 1px solid var(--rule-soft);
+    padding: 36px 20px 36px clamp(16px, 2.4vw, 32px);
+  }
+  .sidebar .mark {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    color: var(--ink-3);
+    margin-bottom: 26px;
+    line-height: 1.6;
+  }
+  .sidebar nav ol { list-style: none; }
+  .sidebar nav li { margin-bottom: 2px; }
+  .sidebar nav a {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    padding: 5px 0;
+    color: var(--ink-2);
+    text-decoration: none;
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+  .sidebar nav a .no {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+  }
+  .sidebar nav a:hover { color: var(--accent); }
+  .sidebar nav a:hover .no { color: var(--accent); }
+
+  main { padding: 0 clamp(20px, 4vw, 64px); }
+  .inner { max-width: var(--canvas); margin-inline: auto; padding-bottom: 88px; }
+
+  /* ── cover ─────────────────────────────── */
+  .cover { padding: clamp(48px, 7vh, 84px) 0 0; }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-size: 38px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .lede {
+    max-width: var(--measure);
+    color: var(--ink-2);
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .lede strong { color: var(--ink); font-weight: 550; }
+  .spec {
+    margin-top: 44px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1.6fr 0.8fr 1.4fr 1fr;
+  }
+  .spec > div {
+    padding: 14px 18px 16px 0;
+  }
+  .spec > div + div { border-left: 1px solid var(--rule-soft); padding-left: 18px; }
+  .spec .k {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    color: var(--ink-3);
+    margin-bottom: 5px;
+  }
+  .spec .v {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.5;
+    word-break: break-all;
+  }
+
+  /* ── sections ──────────────────────────── */
+  section { padding-top: 72px; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 12px;
+    margin-bottom: 26px;
+  }
+  .sec-head .num {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-3);
+    letter-spacing: 0.05em;
+  }
+  h2 { font-size: 26px; font-weight: 600; letter-spacing: 0; line-height: 1.2; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 34px 0 12px;
+    line-height: 1.35;
+  }
+  h3 .h3no { font-family: var(--mono); font-size: 12.5px; color: var(--ink-3); margin-right: 10px; font-weight: 400; }
+  p { max-width: var(--measure); margin-bottom: 14px; }
+  p.tight { margin-bottom: 8px; }
+  ul.plain { max-width: var(--measure); margin: 0 0 14px; padding-left: 0; list-style: none; }
+  ul.plain li { margin-bottom: 9px; padding-left: 18px; position: relative; }
+  ul.plain li::before {
+    content: "";
+    position: absolute;
+    left: 2px; top: 0.72em;
+    width: 7px; height: 1px;
+    background: var(--ink-3);
+  }
+  small, .small { font-size: 13px; color: var(--ink-3); line-height: 1.55; }
+  a { color: var(--accent); text-decoration: underline; text-decoration-color: rgba(15,118,110,0.35); text-underline-offset: 2.5px; }
+  a:hover { text-decoration-color: var(--accent); }
+  code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--code-bg);
+    border: 1px solid var(--rule-soft);
+    border-radius: 3px;
+    padding: 0.5px 5px;
+    white-space: nowrap;
+  }
+  pre {
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.6;
+    background: var(--code-bg);
+    border: 1px solid var(--rule-soft);
+    border-radius: 4px;
+    padding: 14px 18px;
+    overflow-x: auto;
+    margin: 16px 0 6px;
+  }
+  pre code { background: none; border: none; padding: 0; white-space: pre; }
+  .prose-block { max-width: var(--measure); }
+  .bleed { max-width: none; }
+
+  /* ── tables ────────────────────────────── */
+  figure { margin: 20px 0 8px; }
+  figcaption {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
+    color: var(--ink-3);
+    margin-bottom: 10px;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    text-align: left;
+    font-weight: 550;
+    font-size: 12.5px;
+    letter-spacing: 0.05em;
+    color: var(--ink-2);
+    border-bottom: 1px solid var(--rule);
+    padding: 8px 14px 10px;
+    white-space: nowrap;
+  }
+  td {
+    font-size: 14px;
+    line-height: 1.6;
+    border-bottom: 1px solid var(--rule-soft);
+    padding: 10px 14px;
+    vertical-align: top;
+  }
+  td.mono, th.mono { font-family: var(--mono); font-size: 13px; }
+  tr:last-child td { border-bottom: none; }
+  td .ok { font-family: var(--mono); color: var(--ink-2); white-space: nowrap; }
+
+  /* ── steps ─────────────────────────────── */
+  ol.steps { max-width: var(--measure); margin: 0 0 14px; list-style: none; counter-reset: step; }
+  ol.steps li {
+    counter-increment: step;
+    padding: 10px 0 10px 40px;
+    position: relative;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  ol.steps li:last-child { border-bottom: none; }
+  ol.steps li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    left: 0; top: 12px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--ink-3);
+  }
+
+  /* ── verdict strip ─────────────────────── */
+  .verdict {
+    max-width: var(--measure);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 18px 0;
+    margin: 26px 0 8px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+  .verdict strong { font-weight: 550; }
+
+  /* ── colophon ──────────────────────────── */
+  .colophon {
+    margin-top: 88px;
+    border-top: 1px solid var(--rule);
+    padding-top: 22px;
+  }
+  .colophon .k {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    color: var(--ink-3);
+    margin-bottom: 12px;
+  }
+  .colophon p { font-size: 13px; color: var(--ink-3); margin-bottom: 6px; max-width: var(--measure); }
+
+  @media (max-width: 980px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .spec { grid-template-columns: 1fr 1fr; }
+    .spec > div + div { padding-left: 0; border-left: none; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="mark">代码研究报告<br>superboard2pptx</div>
+    <nav>
+      <ol>
+        <li><a href="#s1"><span class="no">01</span>结论</a></li>
+        <li><a href="#s2"><span class="no">02</span>仓库档案</a></li>
+        <li><a href="#s3"><span class="no">03</span>格式与工作原理</a></li>
+        <li><a href="#s4"><span class="no">04</span>转换覆盖面</a></li>
+        <li><a href="#s5"><span class="no">05</span>本地实测</a></li>
+        <li><a href="#s6"><span class="no">06</span>代码质量观察</a></li>
+        <li><a href="#s7"><span class="no">07</span>使用指南</a></li>
+        <li><a href="#s8"><span class="no">08</span>局限与风险</a></li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="inner">
+
+      <!-- ═══════════ cover ═══════════ -->
+      <header class="cover">
+        <div class="kicker">Code Study · Repo Report · 2027-01-01</div>
+        <h1>superboard2pptx 研究报告</h1>
+        <p class="lede">把国家中小学智慧教育平台在线备课编辑器的 <strong>.superboard 课件包</strong>转换成<strong>可编辑 PPTX</strong> 的单文件 Python 工具。本次研究逐行通读了全部 878 行源码，并在本地环境用自建样例课件完成端到端实测与回读核验。</p>
+        <div class="spec">
+          <div>
+            <div class="k">仓库</div>
+            <div class="v"><a href="https://github.com/vanstoneniming/superboard2pptx">github.com/vanstoneniming/superboard2pptx</a></div>
+          </div>
+          <div>
+            <div class="k">许可</div>
+            <div class="v">MIT</div>
+          </div>
+          <div>
+            <div class="k">提交</div>
+            <div class="v">6 个 · 2026-12-08 → 12-13</div>
+          </div>
+          <div>
+            <div class="k">规模</div>
+            <div class="v">878 行 · 单文件</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ═══════════ 01 结论 ═══════════ -->
+      <section id="s1">
+        <div class="sec-head"><span class="num">01</span><h2>结论</h2></div>
+        <p>这是一个<strong>格式逆向转换器</strong>：<code>.superboard</code> 文件实为 ZIP 压缩包，内含 <code>document.json</code>、按编号命名的页面 JSON 和资源索引。脚本把其中的形状树逐对象重建为 PowerPoint 原生对象——文本框、表格、图形、图片、音视频、动画——而不是把页面截图贴进 PPT，转出来的课件<strong>完全可编辑</strong>。</p>
+        <p>默认的资源下载地址指向 <code>cdncs.ykt.cbern.com.cn</code>，经联网核实，这是国家中小学智慧教育平台（智慧中小学）的资源域名——也就是说，它面向的就是该平台在线编辑器里的云端课件。</p>
+        <p>实测结论：自建覆盖 11 类功能的样例课件，目录模式与 ZIP 模式均一次通过，生成的 PPTX 回读核验逐项成立；默认配置下缺少资源会以退出码 1 中止，符合 <code>--require-assets</code> 的设计。</p>
+        <div class="verdict">质量判断：README 开头自称 <strong>AI SLOP</strong>，但代码的实际工程质量明显高于这一自嘲——全角字符表格适配、字体替换时的行高保持、路径穿越防护、原子写盘等细节，显示它经过认真的迭代打磨。真正的短板是<strong>没有测试和 CI</strong>，且动画、转场只覆盖一个子集。</div>
+        <p>对教师的核心价值：把平台上的云端课件落到本地、变成可编辑的 PPTX，从中抽取素材进入二次加工（例如活化进新闻情境教学资源库）不再需要重新排版。</p>
+      </section>
+
+      <!-- ═══════════ 02 仓库档案 ═══════════ -->
+      <section id="s2">
+        <div class="sec-head"><span class="num">02</span><h2>仓库档案</h2></div>
+        <figure>
+          <figcaption>TABLE 1 · 仓库元数据</figcaption>
+          <table>
+            <tbody>
+              <tr><th>地址</th><td class="mono">github.com/vanstoneniming/superboard2pptx</td></tr>
+              <tr><th>提交作者</th><td>Redbeanw44602（仓库托管于 vanstoneniming 账号下）</td></tr>
+              <tr><th>许可</th><td>MIT · Copyright (c) 2026 Redbeanw44602</td></tr>
+              <tr><th>提交历史</th><td>6 个提交，2026-12-08 至 2026-12-13；无版本标签</td></tr>
+              <tr><th>文件构成</th><td>superboard_to_pptx.py（878 行）· pyproject.toml · uv.lock · README.md · LICENSE · .gitignore</td></tr>
+              <tr><th>运行要求</th><td>Python ≥ 3.10；依赖 <code>python-pptx==1.0.2</code>、<code>lxml</code></td></tr>
+              <tr><th>测试 / CI</th><td>无（仓库内无测试文件与工作流）</td></tr>
+              <tr><th>README 声明</th><td>除用法一节外全部由 AI 生成，署名 Generated-by: GPT-6.2-Sol xhigh，作者不承诺质量</td></tr>
+            </tbody>
+          </table>
+        </figure>
+      </section>
+
+      <!-- ═══════════ 03 格式与工作原理 ═══════════ -->
+      <section id="s3">
+        <div class="sec-head"><span class="num">03</span><h2>格式与工作原理</h2></div>
+        <div class="prose-block">
+          <h3><span class="h3no">3.1</span>.superboard 是什么</h3>
+          <p>它是国家中小学智慧教育平台在线备课（课件编辑）器的云课件分发格式。一个 <code>.superboard</code> 文件就是一份 ZIP 包：根目录一个 <code>document.json</code>，若干按数字编号的页面 JSON（<code>1.json</code>、<code>2.json</code>……），以及可能内嵌的本地资源文件。</p>
+          <p><code>document.json</code> 携带三样全局信息：画布尺寸（<code>canvasSize</code>）、母版与版式定义（<code>masterSlides → layoutSlides</code>）、资源索引表（<code>resourceTable</code>，资源 realId → 云端 URL 的映射）。每个页面 JSON 则由背景（<code>backgroundShape</code> 或引用版式 <code>backgroundLayoutId</code>）加一棵 <code>rootShape</code> 形状树构成；形状按 <code>astype</code> 区分类型，文本内容是 Quill Delta 风格的富文本流（<code>textDataList</code>，段落属性挂在换行符条目上）。</p>
+
+          <h3><span class="h3no">3.2</span>资源的三级解析</h3>
+          <p>课件里的图片、音频、视频往往不在 ZIP 里，脚本按顺序尝试三条路径：<strong>ZIP 内相对路径</strong> → <code>--assets</code> 指定的本地目录（按相对路径、再按文件名索引匹配） → <code>resourceTable</code> 查得 URL 后从 CDN 下载（默认 <code>https://cdncs.ykt.cbern.com.cn/v0.1/static</code>，<a href="https://api.ykt.cbern.com.cn/zxx/agreement/zxx/%E9%9A%90%E7%A7%81%E6%94%BF%E7%AD%96.html">ykt.cbern.com.cn 域名属智慧中小学平台</a>）。下载结果会按资源声明的字节数校验，并做本地缓存；文件名多重匹配时拒绝猜测、报错处理。这就是转换需要联网的原因。</p>
+          <p>解析不到的资源不会静默丢失：默认配置（<code>--require-assets</code>）直接中止转换；用 <code>--no-require-assets</code> 则在对应位置渲染一个标注「Missing image / Missing audio / Missing video」的灰色占位框。</p>
+
+          <h3><span class="h3no">3.3</span>转出的方式</h3>
+          <p>脚本基于 python-pptx 从空白版式起版：幻灯片尺寸按画布 1:1 映射；母版与版式背景<strong>平铺</strong>进每一页（不是生成 PowerPoint 母版）；动画写入 <code>p:timing</code> 时间树；音频视频走 p14 媒体扩展嵌入；演讲备注原样保留；输出先写临时文件再原子替换，转换失败不会破坏已有结果。</p>
+        </div>
+      </section>
+
+      <!-- ═══════════ 04 转换覆盖面 ═══════════ -->
+      <section id="s4">
+        <div class="sec-head"><span class="num">04</span><h2>转换覆盖面</h2></div>
+        <figure class="bleed">
+          <figcaption>TABLE 2 · 按功能域</figcaption>
+          <table>
+            <thead>
+              <tr><th style="width:15%">功能域</th><th style="width:12%">支持度</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>富文本</td><td class="ok">完整</td><td>粗斜体、下划线、删除线、颜色、高亮底色、字体、字号、超链接、对齐、段前后距、行距、首行缩进、左缩进、项目符号（字符/颜色/比例/字体）、垂直锚点、内边距</td></tr>
+              <tr><td>表格</td><td class="ok">完整</td><td>行列弹性权重、跨行跨列合并、单元格填充、网格线独立颜色；对全角（CJK）表格标签做临界宽度防换行适配</td></tr>
+              <tr><td>图片</td><td class="ok">完整</td><td>四向裁剪、ColorChange 颜色替换变换、描边</td></tr>
+              <tr><td>自定义图形</td><td class="ok">完整</td><td>路径段重建为 custGeom：直线、二次/三次贝塞尔、相对圆弧、闭合；填充模式（None/Lighten/Darken）映射</td></tr>
+              <tr><td>连接线</td><td class="ok">完整</td><td>直线连接符、虚线样式、双端箭头（三角/箭头/菱形/椭圆等）</td></tr>
+              <tr><td>音频 / 视频</td><td class="ok">完整</td><td>内嵌媒体、封面帧（视频缩略图）、自动播放、循环、音量 80%</td></tr>
+              <tr><td>形状变换</td><td class="ok">完整</td><td>缩放 / 旋转 / 平移矩阵、水平垂直翻转；组合形状含正确的子坐标系换算</td></tr>
+              <tr><td>动画</td><td class="ok">子集</td><td>支持淡入、出现、淡出、闪烁强调、运动路径共 5 种；播放时机（单击/同时/上一项后）与延迟时长保留；<strong>交互触发降级为翻页单击</strong>并计入警告</td></tr>
+              <tr><td>翻页转场</td><td class="ok">子集</td><td>仅支持擦除（Wipe）；其余类型丢弃并计入警告</td></tr>
+              <tr><td>母版版式</td><td class="ok">平铺</td><td>背景版式内容合并进每一页，不生成真正的 PowerPoint 母版</td></tr>
+              <tr><td>演讲备注</td><td class="ok">完整</td><td>页面 <code>notes</code> 原样写入备注页</td></tr>
+              <tr><td>未识别内容</td><td class="ok">降级</td><td>不识别的形状 / 路径命令 / 动画 / 转场 / 图片变换按类型计数汇总到 stderr 警告，不中断转换</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <p class="small">判断依据：源码逐行阅读（878 行全覆盖）+ 第 05 节实测核验。「完整」指该域内的主要属性均被映射，不排除个别罕见属性存在缺口。</p>
+      </section>
+
+      <!-- ═══════════ 05 本地实测 ═══════════ -->
+      <section id="s5">
+        <div class="sec-head"><span class="num">05</span><h2>本地实测</h2></div>
+        <div class="prose-block">
+          <p>为验证代码真实可用，我按源码约定手工构造了一个两页样例课件（未使用平台真实数据），覆盖文本、自定义几何、表格、连接线、缺失图片、音频内嵌、旋转矩阵、组合形状、单击动画、备注、擦除转场共 11 类功能，分别在目录模式与 ZIP 模式下运行转换，并用 Office 工具回读生成的 PPTX 逐项核对。</p>
+        </div>
+        <pre><code># 环境准备
+python3.11 -m venv .venv && pip install python-pptx==1.0.2 lxml
+
+# 目录模式（开发调试用）
+python superboard_to_pptx.py sample output.pptx --assets assets --asset-base-url= --no-require-assets
+→ Created output.pptx (2 slides) · 退出码 0
+
+# ZIP 模式（正式入口，与 .superboard 同构）
+python superboard_to_pptx.py sample.zip output-zip.pptx --assets assets --asset-base-url= --no-require-assets
+→ Created output-zip.pptx (2 slides) · 退出码 0</code></pre>
+        <figure class="bleed">
+          <figcaption>TABLE 3 · 回读核验结果</figcaption>
+          <table>
+            <thead>
+              <tr><th style="width:22%">样例功能</th><th style="width:40%">样例构造</th><th>转换结果</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>富文本混排</td><td>同一行内粗体 + 斜体，两种颜色</td><td><span class="ok">✓</span> 24pt，#333333 / #0066CC 分 run 保留</td></tr>
+              <tr><td>居中标题 + 行距</td><td>单段居中，行距 1.5（触发源码最复杂的行高分支）</td><td><span class="ok">✓</span> 无报错，行高生效</td></tr>
+              <tr><td>矩形填充描边</td><td>填充 + 2pt 虚线描边</td><td><span class="ok">✓</span> 填充 #3366AA、描边 #003366</td></tr>
+              <tr><td>自定义几何</td><td>三角路径（MoveTo/LineTo/Close）</td><td><span class="ok">✓</span> custGeom 重建，填充描边正确</td></tr>
+              <tr><td>缺失图片</td><td>指向不存在资源的 ImageShape</td><td><span class="ok">✓</span> 渲染「Missing image」灰色占位框</td></tr>
+              <tr><td>表格</td><td>2×2、首行跨 2 列、单元格填充、网格色</td><td><span class="ok">✓</span> 合并单元格与填充保留</td></tr>
+              <tr><td>旋转文本</td><td>旋转 30° 的矩阵（含平移补偿）</td><td><span class="ok">✓</span> 位置与旋转角正确</td></tr>
+              <tr><td>连接线</td><td>虚线 + 终点三角箭头</td><td><span class="ok">✓</span> 线型与箭头保留</td></tr>
+              <tr><td>音频内嵌</td><td>本地 mp3 + 自动播放</td><td><span class="ok">✓</span> 回读识别为 MediaShape，播放时机写入</td></tr>
+              <tr><td>组合形状</td><td>整组旋转 0.3 rad</td><td><span class="ok">✓</span> GroupShape + 子坐标系换算正确</td></tr>
+              <tr><td>动画</td><td>In_Fade、单击触发、500ms</td><td><span class="ok">✓</span> 回读：entrance fade on_click 0.5s</td></tr>
+              <tr><td>备注 + 转场</td><td>备注文本 + Wipe（向下，1.5s）</td><td><span class="ok">✓</span> 备注与 wipe down 1.5s 均保留</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <div class="prose-block">
+          <p class="tight">两项附加行为观察：</p>
+          <ul class="plain">
+            <li>默认 <code>--require-assets</code> 下，样例缺一张图片即以退出码 1 中止并打印缺失清单——对正式转换是安全的默认。</li>
+            <li>两种模式的输出文件<strong>字节数完全一致</strong>（49,583 字节），转换是确定性的。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ═══════════ 06 代码质量观察 ═══════════ -->
+      <section id="s6">
+        <div class="sec-head"><span class="num">06</span><h2>代码质量观察</h2></div>
+        <div class="prose-block">
+          <p>代码不长，但密度高。几处值得记录的细节：</p>
+          <ul class="plain">
+            <li><strong>全角字符表格适配</strong>（<code>fit_table_label</code>）：单元格内单行居中的纯 CJK 文本，若实际字宽略超可用宽度、又未超总宽，就收窄左右内边距让它一行放下——专为中文表格标签设计的防折行逻辑。</li>
+            <li><strong>字体替换的行高保持</strong>：多段落文本框显式锁定行高，避免 PowerPoint 缺字体替换后行高漂移；单行居中标题若行高「压线」则改用可用高度，防止多余行距把标题推出基线。这些分支引用了 python-pptx 的 <code>TextFrame._extents</code> 等内部 API——本次已逐条对照 1.0.2 源码核实，全部真实存在。</li>
+            <li><strong>安全边界</strong>：本地资源解析拒绝 <code>..</code> 与绝对路径穿越；下载结果按声明字节数校验；<code>--asset-base-url</code> 校验协议并禁止查询串。</li>
+            <li><strong>原子写盘</strong>：输出先写临时文件再 <code>replace</code>，失败不清空旧结果。</li>
+            <li><strong>降级透明</strong>：所有不支持的形状、路径命令、动画、转场、图片变换都按类型计数汇总打印到 stderr，缺失资源单独列清单——不留静默损失。</li>
+            <li><strong>细节偏好</strong>：8 位 ARGB 颜色的 alpha 通道正确处理；表格合并占位格越界时跳过；空段落保留占位字号以维持行高。</li>
+          </ul>
+          <p>短板同样明确：没有测试，格式契约全靠作者对真实文件的逆向理解，平台改一个序列化细节就可能静默出错；README 也只有用法一节，没有格式文档。</p>
+        </div>
+      </section>
+
+      <!-- ═══════════ 07 使用指南 ═══════════ -->
+      <section id="s7">
+        <div class="sec-head"><span class="num">07</span><h2>使用指南</h2></div>
+        <div class="prose-block">
+          <p>工具不调用任何平台 API，只消费你手动保存的文件，全部流程如下：</p>
+        </div>
+        <ol class="steps">
+          <li>在浏览器打开平台的课件<strong>在线编辑页</strong>（README 注明编辑页比预览页少一些限制）。</li>
+          <li>按 F12 打开开发者工具，切到 <strong>Network</strong> 标签，刷新页面。</li>
+          <li>找到对 <code>.superboard</code> 文件的请求，右键 <strong>Open in New Tab</strong> 下载（文件名不重要，用解压工具可验证它确实是 ZIP）。</li>
+          <li>准备 Python ≥ 3.10 环境：<code>pip install python-pptx==1.0.2 lxml</code>。</li>
+          <li>运行转换（需要联网下载课件内的图片、音频、视频，资源多时会比较久）：<pre style="margin:10px 0 4px"><code>python superboard_to_pptx.py download output.pptx</code></pre></li>
+        </ol>
+        <div class="prose-block">
+          <h3><span class="h3no">7.1</span>常用选项</h3>
+          <ul class="plain">
+            <li><code>--assets 目录</code>：补充本地资源目录，可重复；适合已批量存下平台资源的场景，离线转换。</li>
+            <li><code>--asset-base-url=</code>（置空）：完全禁止联网，只用本地资源。</li>
+            <li><code>--no-require-assets</code>：缺资源时继续转换，用占位框标注（正式转换建议保持默认，宁可失败也不出残缺课件）。</li>
+            <li><code>--verbose</code>：打印每个远程资源的下载地址。</li>
+          </ul>
+          <h3><span class="h3no">7.2</span>与教学资源库的衔接</h3>
+          <p>转出的 PPTX 是原生对象：文字可直接改写、图片可直接替换、表格可直接编辑——从平台课件中抽取图表、设问、插图素材进入活化流程时，不需要重新排版。需要注意的是来源标注：平台课件转入教学使用时，按资源库的三条红线记录出处与核验信息。</p>
+        </div>
+      </section>
+
+      <!-- ═══════════ 08 局限与风险 ═══════════ -->
+      <section id="s8">
+        <div class="sec-head"><span class="num">08</span><h2>局限与风险</h2></div>
+        <ul class="plain">
+          <li><strong>无测试、无 CI</strong>——README 作者本人也声明不承诺质量；对重要课件，转换后应人工翻页核对一遍。</li>
+          <li><strong>逆向所得的格式契约</strong>——平台没有公开格式文档，未来编辑器改版可能导致转换失效或静默丢内容；stderr 的警告清单是重要的排查入口。</li>
+          <li><strong>动画与转场是子集</strong>——只覆盖 5 种动画和 Wipe 转场；课堂互动触发的动画一律降级为翻页单击，课件里的交互逻辑不会原样保留。</li>
+          <li><strong>母版被平铺</strong>——批量改版式、换主题时无法通过 PowerPoint 母版一步完成。</li>
+          <li><strong>云端资源依赖</strong>——图片音视频不在 ZIP 内时必须联网下载；平台 CDN 不可达即缺资源，此时占位框与退出码是唯一反馈。</li>
+          <li><strong>合规边界</strong>——平台课件版权归平台与原作者，转换工具解决的是「技术可编辑」，使用范围仍应限于教学内部并注明来源。</li>
+        </ul>
+        <div class="colophon">
+          <div class="k">COLOPHON</div>
+          <p>研究方式：逐行通读全部源码（878 行）→ 自建 11 类功能样例端到端转换（目录 + ZIP 双模式）→ Office 工具回读核验 → 联网核实 CDN 域名归属。</p>
+          <p>测试环境：macOS（Darwin 25.6.0）· Python 3.11 · python-pptx 1.0.2 · lxml。报告日期：2027-01-01。</p>
+          <p>本报告基于提交 99fc1cb 的代码快照；文中对第三方资源的引用仅为说明工具用途。</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
