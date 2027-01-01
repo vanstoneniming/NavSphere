@@ -1395,10 +1395,10 @@
         },
         {
           "id": "item-1794900000002",
-          "title": "superboard2pptx 研究报告",
+          "title": "智慧中小学教育平台课件转 PPTX 研究报告",
           "href": "/reports/superboard2pptx",
-          "description": "国家中小学智慧教育平台 .superboard 课件包转可编辑 PPTX 的单文件 Python 工具的代码研究报告：878 行源码通读 + 本地 11 类功能实测。",
-          "longDescription": "## 简介\n**superboard2pptx** 是一个单文件 Python 工具：把国家中小学智慧教育平台在线备课编辑器的 **.superboard 课件包**转换成**可编辑的 PPTX**。本页是它的代码研究报告——逐行通读全部 878 行源码，并用自建样例课件做了端到端实测与回读核验。\n\n## 报告看点\n- 结论：格式逆向转换器，形状树逐对象重建为 PowerPoint 原生对象（文本框、表格、图形、图片、音视频、动画），不是截图贴图\n- 转换覆盖面：富文本、表格、图片、自定义图形、连接线、音视频、形状变换为「完整」；动画（5 种）与 Wipe 转场为「子集」\n- 本地实测：自建 11 类功能样例，目录模式与 ZIP 模式均一次通过，回读逐项成立\n- 局限：无测试无 CI；动画/转场子集；母版平铺；依赖平台 CDN 下载云端资源\n- 使用指南：从在线编辑页 Network 面板保存 .superboard → `pip install python-pptx==1.0.2 lxml` → `python superboard_to_pptx.py download output.pptx`\n\n## 教师怎么用\n把平台上的云端课件落到本地、变成可编辑的 PPTX，从中抽取图表、设问、插图素材进入二次加工，不再需要重新排版。\n\n## 使用提示\n工具不调用平台 API，只消费你手动保存的文件；平台课件版权归平台与原作者，使用范围限于教学内部并注明来源。\n\n---\n\n### 参考文献与版权声明\n1. [superboard2pptx](https://github.com/vanstoneniming/superboard2pptx) — GitHub 仓库（MIT）\n2. [研究报告全文](/reports/superboard2pptx) — 智教云站\n\n> 本页介绍由**智教云站**编辑整理；相关商标、产品名称及原创内容版权归各权利人所有。引用如有更新，以官方仓库为准。",
+          "description": "把国家中小学智慧教育平台（智慧中小学）在线备课的 .superboard 课件包转成可编辑 PPTX 的工具 superboard2pptx 代码研究报告：878 行源码通读 + 本地 11 类功能实测。",
+          "longDescription": "## 简介\n把国家中小学智慧教育平台（智慧中小学）在线备课编辑器的 **.superboard 课件包**转换成**可编辑的 PPTX** 的单文件 Python 工具 **superboard2pptx**——本页是它的代码研究报告：逐行通读全部 878 行源码，并用自建样例课件做了端到端实测与回读核验。\n\n## 报告看点\n- 结论：格式逆向转换器，形状树逐对象重建为 PowerPoint 原生对象（文本框、表格、图形、图片、音视频、动画），不是截图贴图\n- 转换覆盖面：富文本、表格、图片、自定义图形、连接线、音视频、形状变换为「完整」；动画（5 种）与 Wipe 转场为「子集」\n- 本地实测：自建 11 类功能样例，目录模式与 ZIP 模式均一次通过，回读逐项成立\n- 局限：无测试无 CI；动画/转场子集；母版平铺；依赖平台 CDN 下载云端资源\n- 使用指南：从在线编辑页 Network 面板保存 .superboard → `pip install python-pptx==1.0.2 lxml` → `python superboard_to_pptx.py download output.pptx`\n\n## 教师怎么用\n把智慧中小学平台上的云端课件落到本地、变成可编辑的 PPTX，从中抽取图表、设问、插图素材进入二次加工，不再需要重新排版。\n\n## 使用提示\n工具不调用平台 API，只消费你手动保存的文件；平台课件版权归平台与原作者，使用范围限于教学内部并注明来源。\n\n---\n\n### 参考文献与版权声明\n1. [superboard2pptx](https://github.com/vanstoneniming/superboard2pptx) — GitHub 仓库（MIT）\n2. [研究报告全文](/reports/superboard2pptx) — 智教云站\n\n> 本页介绍由**智教云站**编辑整理；相关商标、产品名称及原创内容版权归各权利人所有。引用如有更新，以官方仓库为准。",
           "icon": "",
           "useDefaultIcon": true,
           "enabled": true,
