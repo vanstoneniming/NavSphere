@@ -81,6 +81,25 @@
   main { padding: 0 clamp(20px, 4vw, 64px); }
   .inner { max-width: var(--canvas); margin-inline: auto; padding-bottom: 88px; }
 
+  /* ── back link ────────────────────────── */
+  .backlink {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 28px;
+    padding: 5px 11px 5px 9px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    color: var(--ink-2);
+    font-size: 13px;
+    line-height: 1.4;
+    text-decoration: none;
+    background: rgba(255,255,255,0.5);
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .backlink:hover { color: var(--accent); border-color: var(--accent); }
+  .backlink .arrow { font-family: var(--mono); font-size: 13px; }
+
   /* ── cover ─────────────────────────────── */
   .cover { padding: clamp(48px, 7vh, 84px) 0 0; }
   .kicker {
@@ -299,6 +318,8 @@
 
   <main>
     <div class="inner">
+
+      <a class="backlink" href="https://www.zhijiaoyunzhan.com/"><span class="arrow">←</span>返回智教云站</a>
 
       <!-- ═══════════ cover ═══════════ -->
       <header class="cover">
