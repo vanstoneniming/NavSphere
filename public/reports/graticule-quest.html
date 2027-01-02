@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>经纬网救援队：初中地理经纬网教学游戏制作记录 · Graticule Quest</title>
+<meta name="description" content="用 Game-Anything 框架制作的初中地理《地球和地球仪》《地球的运动》教学小游戏《经纬网救援队》：五个任务（坐标定位、分辨半球、纬度带与五带、判断方向、谁先迎来黎明）全部按真实经纬度换算判定，通关后三维地球仪揭晓与 10 张知识复盘卡，112 KB 单文件可在线试玩。">
+<style>
+  :root {
+    --bg: #f6f7f7;
+    --ink: #171a1c;
+    --ink-2: #46504f;
+    --ink-3: #6f7878;
+    --rule: #d9dedd;
+    --rule-soft: #e6e9e8;
+    --accent: #0f766e;
+    --code-bg: #eef1f0;
+    --measure: 65ch;
+    --canvas: 1180px;
+    --nav-width: clamp(200px, 17vw, 240px);
+    --gutter: clamp(16px, 4vw, 48px);
+    --sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+    --mono: "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: var(--nav-width) minmax(0, 1fr);
+    min-height: 100vh;
+    max-width: 1520px;
+    margin-inline: auto;
+  }
+  .sidebar {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    overflow-y: auto;
+    border-right: 1px solid var(--rule-soft);
+    padding: 36px 20px 36px clamp(16px, 2.4vw, 32px);
+  }
+  .sidebar .mark {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    color: var(--ink-3);
+    margin-bottom: 26px;
+    line-height: 1.6;
+  }
+  .sidebar nav ol { list-style: none; }
+  .sidebar nav li { margin-bottom: 2px; }
+  .sidebar nav a {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    padding: 5px 0;
+    color: var(--ink-2);
+    text-decoration: none;
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+  .sidebar nav a .no {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+  }
+  .sidebar nav a:hover { color: var(--accent); }
+  .sidebar nav a:hover .no { color: var(--accent); }
+
+  main { padding: 0 clamp(20px, 4vw, 64px); }
+  .inner { max-width: var(--canvas); margin-inline: auto; padding-bottom: 88px; }
+
+  /* ── back link ────────────────────────── */
+  .backlink {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 28px;
+    padding: 5px 11px 5px 9px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    color: var(--ink-2);
+    font-size: 13px;
+    line-height: 1.4;
+    text-decoration: none;
+    background: rgba(255,255,255,0.5);
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .backlink:hover { color: var(--accent); border-color: var(--accent); }
+  .backlink .arrow { font-family: var(--mono); font-size: 13px; }
+
+  /* ── cover ─────────────────────────────── */
+  .cover { padding: clamp(48px, 7vh, 84px) 0 0; }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-size: 38px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .lede {
+    max-width: var(--measure);
+    color: var(--ink-2);
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .lede strong { color: var(--ink); font-weight: 550; }
+  .spec {
+    margin-top: 44px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1.6fr 0.8fr 1.4fr 1fr;
+  }
+  .spec > div {
+    padding: 14px 18px 16px 0;
+  }
+  .spec > div + div { border-left: 1px solid var(--rule-soft); padding-left: 18px; }
+  .spec .k {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    color: var(--ink-3);
+    margin-bottom: 5px;
+  }
+  .spec .v {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.5;
+    word-break: break-all;
+  }
+
+  /* ── sections ──────────────────────────── */
+  section { padding-top: 72px; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 12px;
+    margin-bottom: 26px;
+  }
+  .sec-head .num {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-3);
+    letter-spacing: 0.05em;
+  }
+  h2 { font-size: 26px; font-weight: 600; letter-spacing: 0; line-height: 1.2; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 34px 0 12px;
+    line-height: 1.35;
+  }
+  h3 .h3no { font-family: var(--mono); font-size: 12.5px; color: var(--ink-3); margin-right: 10px; font-weight: 400; }
+  p { max-width: var(--measure); margin-bottom: 14px; }
+  p.tight { margin-bottom: 8px; }
+  ul.plain { max-width: var(--measure); margin: 0 0 14px; padding-left: 0; list-style: none; }
+  ul.plain li { margin-bottom: 9px; padding-left: 18px; position: relative; }
+  ul.plain li::before {
+    content: "";
+    position: absolute;
+    left: 2px; top: 0.72em;
+    width: 7px; height: 1px;
+    background: var(--ink-3);
+  }
+  small, .small { font-size: 13px; color: var(--ink-3); line-height: 1.55; }
+  a { color: var(--accent); text-decoration: underline; text-decoration-color: rgba(15,118,110,0.35); text-underline-offset: 2.5px; }
+  a:hover { text-decoration-color: var(--accent); }
+  code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--code-bg);
+    border: 1px solid var(--rule-soft);
+    border-radius: 3px;
+    padding: 0.5px 5px;
+    white-space: nowrap;
+  }
+  pre {
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.6;
+    background: var(--code-bg);
+    border: 1px solid var(--rule-soft);
+    border-radius: 4px;
+    padding: 14px 18px;
+    overflow-x: auto;
+    margin: 16px 0 6px;
+  }
+  pre code { background: none; border: none; padding: 0; white-space: pre; }
+  .prose-block { max-width: var(--measure); }
+  .bleed { max-width: none; }
+
+  /* ── tables ────────────────────────────── */
+  figure { margin: 20px 0 8px; }
+  figcaption {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
+    color: var(--ink-3);
+    margin-bottom: 10px;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    text-align: left;
+    font-weight: 550;
+    font-size: 12.5px;
+    letter-spacing: 0.05em;
+    color: var(--ink-2);
+    border-bottom: 1px solid var(--rule);
+    padding: 8px 14px 10px;
+    white-space: nowrap;
+  }
+  td {
+    font-size: 14px;
+    line-height: 1.6;
+    border-bottom: 1px solid var(--rule-soft);
+    padding: 10px 14px;
+    vertical-align: top;
+  }
+  td.mono, th.mono { font-family: var(--mono); font-size: 13px; }
+  tr:last-child td { border-bottom: none; }
+  td .ok { font-family: var(--mono); color: var(--ink-2); white-space: nowrap; }
+
+  /* ── steps ─────────────────────────────── */
+  ol.steps { max-width: var(--measure); margin: 0 0 14px; list-style: none; counter-reset: step; }
+  ol.steps li {
+    counter-increment: step;
+    padding: 10px 0 10px 40px;
+    position: relative;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  ol.steps li:last-child { border-bottom: none; }
+  ol.steps li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    left: 0; top: 12px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--ink-3);
+  }
+
+  /* ── verdict strip ─────────────────────── */
+  .verdict {
+    max-width: var(--measure);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 18px 0;
+    margin: 26px 0 8px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+  .verdict strong { font-weight: 550; }
+
+  /* ── colophon ──────────────────────────── */
+  .colophon {
+    margin-top: 88px;
+    border-top: 1px solid var(--rule);
+    padding-top: 22px;
+  }
+  .colophon .k {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    color: var(--ink-3);
+    margin-bottom: 12px;
+  }
+  .colophon p { font-size: 13px; color: var(--ink-3); margin-bottom: 6px; max-width: var(--measure); }
+
+  @media (max-width: 980px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .spec { grid-template-columns: 1fr 1fr; }
+    .spec > div + div { padding-left: 0; border-left: none; }
+  }
+
+  /* ── report additions ─────────────────── */
+  main { min-width: 0; }
+  code { white-space: normal; overflow-wrap: anywhere; }
+  pre code { white-space: pre; overflow-wrap: normal; }
+  .table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 18px 0 14px; }
+  .table-wrap table { margin: 0; }
+  .table-wrap.wide table { min-width: 820px; }
+  .table-wrap.mid table { min-width: 600px; }
+  th { white-space: normal; vertical-align: bottom; }
+  blockquote {
+    max-width: 920px;
+    margin: 16px 0;
+    padding: 12px 18px;
+    border-left: 3px solid var(--accent);
+    background: rgba(15,118,110,0.055);
+    border-radius: 0 4px 4px 0;
+    color: var(--ink-2);
+  }
+  blockquote p { margin-bottom: 0; max-width: none; }
+  blockquote code { background: rgba(255,255,255,0.65); }
+  .try { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .trybtn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 999px;
+    background: var(--accent); color: #fff;
+    font-size: 14.5px; font-weight: 600; line-height: 1.4;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(15,118,110,0.25);
+    transition: background .15s ease;
+  }
+  .trybtn:hover { background: #0b5e58; }
+  .trynote { font-size: 12.5px; color: var(--ink-3); font-family: var(--mono); }
+  .meta-line { margin-top: 14px; font-family: var(--mono); font-size: 12px; line-height: 1.7; color: var(--ink-3); }
+  .meta-line a { color: var(--ink-2); }
+
+  @media (max-width: 980px) {
+    .table-wrap.wide table { min-width: 760px; }
+    .table-wrap.mid table { min-width: 560px; }
+  }
+  @media (max-width: 600px) {
+    h1 { font-size: 28px; }
+    .lede { font-size: 15.5px; }
+    h2 { font-size: 22px; }
+    .spec { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="mark">项目研究报告<br>经纬网救援队<br>Graticule Quest</div>
+    <nav>
+      <ol>
+        <li><a href="#s1"><span class="no">01</span>结论先行</a></li>
+        <li><a href="#s2"><span class="no">02</span>游戏是什么</a></li>
+        <li><a href="#s3"><span class="no">03</span>五个任务与判定</a></li>
+        <li><a href="#s4"><span class="no">04</span>经纬度模型</a></li>
+        <li><a href="#s5"><span class="no">05</span>知识规则清单</a></li>
+        <li><a href="#s6"><span class="no">06</span>质量证据</a></li>
+        <li><a href="#s7"><span class="no">07</span>老师把它用进课堂</a></li>
+        <li><a href="#s8"><span class="no">08</span>可复制的做法</a></li>
+        <li><a href="#s9"><span class="no">09</span>局限与提醒</a></li>
+        <li><a href="#s10"><span class="no">10</span>文件清单</a></li>
+        <li><a href="#s11"><span class="no">11</span>参考来源</a></li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="inner">
+
+      <a class="backlink" href="https://www.zhijiaoyunzhan.com/"><span class="arrow">←</span>返回智教云站</a>
+
+      <!-- ═══════════ cover ═══════════ -->
+      <header class="cover">
+        <div class="kicker">Project Study · Graticule Quest · 2027-01-02</div>
+        <h1>经纬网救援队：用 Game-Anything 再做一款初中地理小游戏的记录</h1>
+        <p class="lede">读懂经纬网，在世界地图上完成五次环球搜救定位。这是用 <strong>Game-Anything</strong> 框架做的第二款初中地理教学游戏 <strong>《经纬网救援队》</strong>：学生在一张每 15° 一条经纬线的世界经纬网上，读出经纬度、判断东西半球与南北半球、判断纬度带和五带、判断方向，并理解地球自转带来的时间差异。所有判定都由真实的经纬度换算得出，选错真的扣 10 分钟并说明原因；通关后平面经纬网「合拢」成可拖动旋转的<strong>三维地球仪</strong>，并给出 10 张知识复盘卡。</p>
+        <p class="try"><a class="trybtn" href="/games/graticule-quest">▶ 在线试玩《经纬网救援队》</a><span class="trynote">112 KB 单文件 · 断网可玩 · 桌面 / 手机</span></p>
+        <div class="spec">
+          <div>
+            <div class="k">制作框架</div>
+            <div class="v"><a href="https://github.com/HKUDS/Game-Anything">github.com/HKUDS/Game-Anything</a></div>
+          </div>
+          <div>
+            <div class="k">面向</div>
+            <div class="v">初中地理七上<br>地球和地球仪 · 地球的运动</div>
+          </div>
+          <div>
+            <div class="k">验证</div>
+            <div class="v">ga verify --level basic<br>PASS（3 套件）</div>
+          </div>
+          <div>
+            <div class="k">成品</div>
+            <div class="v">经纬网救援队<br>112 KB 单文件</div>
+          </div>
+        </div>
+        <p class="meta-line">制作日期：2027-01-02 ｜ 工作目录：AutoClaw「默认项目」 ｜ 制作框架：<a href="https://github.com/HKUDS/Game-Anything">HKUDS/Game-Anything</a>（MIT）｜ 前一作：<a href="/reports/game-anything">Game-Anything 研究报告与《等高线救援队》</a></p>
+      </header>
+
+      <!-- ═══════════ 01 结论先行 ═══════════ -->
+      <section id="s1">
+        <div class="sec-head"><span class="num">01</span><h2>结论先行</h2></div>
+<ol class="steps">
+<li><strong>这是用同一套框架（Game-Anything，<code>ga</code> 命令行 +
+技能包 + 自动验证器 +
+课堂离线导出）做的第二款初中地理小游戏</strong>：《经纬网救援队》（Graticule
+Quest）——读懂经纬网，在世界地图上完成五次环球搜救定位。</li>
+<li><strong>五个任务、五类判断</strong>：坐标定位（45°S、150°W
+的失联科考船）、分辨半球（西半球 +
+北半球的纽约）、纬度带与五带（北寒带的朗伊尔城）、判断方向（补给舰东南方向的直升机目标）、谁先迎来黎明（东京
+/ 开罗 /
+纽约）。所有判定都由真实的经纬度换算得出，不是写死的答案；选错真的扣 10
+分钟并说明「你点的地方实际是什么」。</li>
+<li><strong>通关后把平面经纬网「合拢」成可拖动旋转的三维地球仪</strong>，落下五枚编号图钉，并给出
+10 张知识复盘卡片；60 分钟窗口、每完成一处消耗 2 分钟、每误判一次扣 10
+分钟，0 次误判为 3★ 金牌调度。</li>
+<li><strong>成品是一个约 112 KB 的单文件 HTML</strong>（离线导出件
+114,636 字节，双击即玩、无需联网、无外部请求）；桌面 1280×800 与手机
+390×844 在断网条件下均通过导出验证，<code>ga verify --level basic</code>
+的 packageSafety / assets / player 三套件全部 PASS。</li>
+<li><strong>仍在的边界与从前一样</strong>：基础验证只覆盖「可玩路径」，不验证知识正确性与学习效果；海岸线是教学示意轮廓（19
+块多边形），时区按理论时区简化（每 15°
+一小时、不计夏令时与日期变更线弯曲）。教材出处细节标注为待独立复核。</li>
+</ol>
+      </section>
+
+      <!-- ═══════════ 02 游戏是什么 ═══════════ -->
+      <section id="s2">
+        <div class="sec-head"><span class="num">02</span><h2>游戏是什么</h2></div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>情况</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>名称</td>
+<td>经纬网救援队 · Graticule Quest</td>
+</tr>
+<tr>
+<td>面向</td>
+<td>初中地理七年级上册（人教版）《地球和地球仪》《地球的运动》</td>
+</tr>
+<tr>
+<td>玩法</td>
+<td>世界经纬网（每 15° 一条经纬线）上，甲 / 乙 / 丙
+三个候选点，点对点错都会得到基于真实经纬度的反馈</td>
+</tr>
+<tr>
+<td>时长</td>
+<td>单局约 3–5 分钟（<code>ga.json</code> 标称 4 分钟）</td>
+</tr>
+<tr>
+<td>设备</td>
+<td>桌面 1280×800 与手机 390×844
+均可完整游玩；简体中文；无音频、无外部资源</td>
+</tr>
+<tr>
+<td>技术</td>
+<td>纯前端 ES 模块：<code>graticule.js</code> 经纬度模型 123
+行、<code>game.js</code> 主逻辑 936 行、<code>world.js</code>
+示意海陆轮廓 132 行、样式 414 行、页面 134 行，合计约 1,740 行</td>
+</tr>
+<tr>
+<td>成品</td>
+<td>离线单文件 <code>graticule-quest.html</code>，114,636 字节，sha256
+<code>4b4bca12…</code></td>
+</tr>
+<tr>
+<td>状态</td>
+<td><code>ga verify --profile portfolio --level basic</code> →
+<strong>PASS</strong>（packageSafety / assets / player）</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>一句话需求（<code>ga start</code> 的提示词）</h3>
+<blockquote>
+<p>做一款帮助初中生学习经纬网的网页游戏。学生要在真实的世界经纬网上读出经纬度、判断东西半球与南北半球、判断纬度带和五带、判断方向，并理解地球自转带来的时间差异，据此完成五次环球搜救定位。知识写在游戏规则里，选错会真的失败，并通过三维地球仪揭晓答案。简体中文，桌面和手机都能玩。</p>
+</blockquote>
+<p>制作中用户还提了一次修订（第 2 轮）：</p>
+<blockquote>
+<p>朗伊尔城 看起来在海里了？是岛上吗？</p>
+</blockquote>
+<p>据此示意底图补画了斯瓦尔巴群岛（斯匹次卑尔根岛、东北地岛、埃奇岛），朗伊尔城（78.2°N、15.6°E）落到斯匹次卑尔根岛陆地上，任务三的反馈也写明它是斯瓦尔巴群岛（斯匹次卑尔根岛，属挪威）上的城市。</p>
+      </section>
+
+      <!-- ═══════════ 03 五个任务与真实判定 ═══════════ -->
+      <section id="s3">
+        <div class="sec-head"><span class="num">03</span><h2>五个任务与真实判定</h2></div>
+<div class="table-wrap wide">
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>玩家做什么</th>
+<th>正确项（实测）</th>
+<th>两个干扰项及其反馈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一 · 坐标定位</td>
+<td>找出 45°S、150°W 的失联科考船「海洋之眼」</td>
+<td>甲（45°S、150°W）✓「坐标对上了」</td>
+<td>乙（45°S、150°E）「纬度对了，经度反了」，经度差
+60°；丙（45°N、150°W）「经度对了，南北反了」，纬度差 90°</td>
+</tr>
+<tr>
+<td>二 · 分辨半球</td>
+<td>空投到「西半球、北半球」的受困站点</td>
+<td>乙 纽约（40.7°N、74.0°W）✓「两半球都对了」</td>
+<td>甲 伦敦（51.5°N、0.1°W）「伦敦在东半球」——0.1°W 在 20°W 以东；丙
+悉尼（33.9°S、151.2°E）「这里是南半球」</td>
+</tr>
+<tr>
+<td>三 · 纬度带与五带</td>
+<td>在北极圈以内（北寒带）建极夜观测站</td>
+<td>甲 朗伊尔城（78.2°N）✓「北寒带选对了」，高纬度</td>
+<td>乙 北京（39.9°N）「这里是北温带」、中纬度，离北极圈还差 26.6°；丙
+雅加达（6.2°S）「这里是热带」、低纬度</td>
+</tr>
+<tr>
+<td>四 · 判断方向</td>
+<td>补给舰（30°S、90°E）东南方向的目标</td>
+<td>甲（45°S、105°E）✓「东南方向找对了」，向南 15°、向东 15°，约 2120
+千米</td>
+<td>乙（10°S、105°E）「这是东北方向」；丙（45°S、70°E）「这是西南方向」</td>
+</tr>
+<tr>
+<td>五 · 谁先迎来黎明</td>
+<td>跨年夜东京、开罗、纽约谁先迎来新年第一缕阳光</td>
+<td>甲 东京（139.7°E）✓ 东九区，UTC+9</td>
+<td>乙 开罗（31.2°E）「开罗晚了约 7 小时」；丙
+纽约（74.0°W）「纽约晚了约 14 小时」</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>选错一次损失 10
+分钟（可重试，已排除的点留在图上变红）；选对后地图上落下线索：科考船位置、20°W
+/ 160°E 半球分界线、五带色带与观测站、方向箭头、「向南 15°、向东
+15°」、三城时钟。</p>
+      </section>
+
+      <!-- ═══════════ 04 经纬网是真的：纯经纬度模型 ═══════════ -->
+      <section id="s4">
+        <div class="sec-head"><span class="num">04</span><h2>经纬网是真的：纯经纬度模型</h2></div>
+<p><code>game/graticule.js</code> 是一个无
+DOM、无随机、无时间的纯经纬度模型（等距圆柱投影：经度 −180°→180°
+对应地图左右，纬度 90°→−90° 对应上下）：</p>
+<div class="table-wrap mid">
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>做什么</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xOf / yOf / toXY / fromXY</code></td>
+<td>经纬度 ↔︎ 地图坐标互逆</td>
+<td><code>MAP = { x0: 64, y0: 48, w: 1160, h: 600 }</code>；经纬线每 15°
+一条，25 条经线、13 条纬线</td>
+</tr>
+<tr>
+<td><code>hemisphere(lat, lon)</code></td>
+<td>南北半球、东西半球</td>
+<td><code>lat &gt;= 0</code>
+北半球；<code>lon &gt;= -20 且 &lt; 160</code>
+东半球（<code>HEMI_WEST = -20</code>、<code>HEMI_EAST = 160</code>）</td>
+</tr>
+<tr>
+<td><code>latBand(lat)</code> / <code>climateZone(lat)</code></td>
+<td>纬度带、五带</td>
+<td>0°–30° 低纬、30°–60° 中纬、60°–90° 高纬；±23.5° 回归线、±66.5°
+极圈</td>
+</tr>
+<tr>
+<td><code>direction(from, to)</code></td>
+<td>经纬网定向</td>
+<td>先比纬度定南北，再比经度定东西；经度差沿劣弧（<code>wrapLon</code>）计算</td>
+</tr>
+<tr>
+<td><code>haversineKm(a, b)</code></td>
+<td>球面距离</td>
+<td>半正矢公式，地球平均半径 6371 千米；任务四实测约 2120 千米</td>
+</tr>
+<tr>
+<td><code>timezoneOf / tzLabel / clockAt</code></td>
+<td>时区与当地时间</td>
+<td><code>round(lon / 15)</code>；以东京东九区 1 月 1 日 0
+点换算开罗、纽约的日期与时刻（含跨日）</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="plain">
+<li>等高线/经纬线不是贴图：地图 SVG
+由模型函数实时绘制；赤道、本初子午线、20°W、160°E、南北回归线、南北极圈由模型常量绘制。</li>
+<li>候选点坐标全部取真实城市 /
+海域的经纬度（一位小数）：纽约、伦敦、悉尼、朗伊尔城、北京、雅加达、东京、开罗。</li>
+<li>结算的三维地球仪用 1080×540
+等距圆柱海陆纹理逐像素正交投影着色，叠加矢量 30°
+经纬网、赤道、本初子午线、20°W / 160°E 分界与回归线 /
+极圈，可拖动旋转、调整俯仰，2.2 秒无操作后恢复自转。</li>
+</ul>
+      </section>
+
+      <!-- ═══════════ 05 知识规则清单（<code>design/knowledge.json</code>） ═══════════ -->
+      <section id="s5">
+        <div class="sec-head"><span class="num">05</span><h2>知识规则清单（<code>design/knowledge.json</code>）</h2></div>
+<p>10 条规则
+K1–K10，每条附出处（人教版七上《地球和地球仪》《地球的运动》）、常见误解、游戏机制与代码验证方式：</p>
+<div class="table-wrap mid">
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>规则主张（简）</th>
+<th>游戏里怎么用到</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1</td>
+<td>经线：连接南北两极的半圆，长度都相等，指示南北方向</td>
+<td>地图每 15° 一条经线；任务四用经线定南北</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>纬线：与赤道平行的圆圈，赤道最长、向两极缩短，指示东西方向</td>
+<td>地图每 15° 一条纬线；任务四用纬线定东西</td>
+</tr>
+<tr>
+<td>K3</td>
+<td>本初子午线以东为东经、以西为西经，各 180°</td>
+<td>任务一乙（150°E）vs 甲（150°W），经度差 60°</td>
+</tr>
+<tr>
+<td>K4</td>
+<td>赤道以北北纬、以南南纬，各 90°</td>
+<td>任务一丙（45°N）vs 甲（45°S），纬度差 90°</td>
+</tr>
+<tr>
+<td>K5</td>
+<td>经纬线相互垂直交织成经纬网，一条经线和一条纬线只相交于一点</td>
+<td>任务一只有甲同时满足两个条件</td>
+</tr>
+<tr>
+<td>K6</td>
+<td>赤道是南北半球的分界线</td>
+<td>任务二悉尼（33.9°S）判南半球</td>
+</tr>
+<tr>
+<td>K7</td>
+<td>20°W 与 160°E 组成的经线圈是东西半球分界线</td>
+<td>任务二伦敦（0.1°W）在东半球；选对后地图画出 20°W / 160°E</td>
+</tr>
+<tr>
+<td>K8</td>
+<td>低 / 中 / 高纬度；回归线与极圈划分五带</td>
+<td>任务三朗伊尔城北寒带、北京北温带、雅加达热带</td>
+</tr>
+<tr>
+<td>K9</td>
+<td>经线指示南北、纬线指示东西；先比纬度再比经度</td>
+<td>任务四三个候选点的东南 / 东北 / 西南判定</td>
+</tr>
+<tr>
+<td>K10</td>
+<td>地球自西向东自转，东早西晚，经度每 15° 相差约 1 小时</td>
+<td>任务五东京东九区、开罗东二区、纽约西五区，时差约 7 / 14 小时</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>常见误判检查（<code>misconceptionChecks</code>，6
+条）：选乙（150°E）→ 经度反了；选丙（45°N）→ 南北反了；选伦敦（0.1°W）→
+0.1°W 在 20°W 以东；选北京 → 北温带、中纬度；选乙（10°S）→
+东北方向；选纽约 → 比东京晚约 14 小时。</p>
+      </section>
+
+      <!-- ═══════════ 06 质量证据（全部可在工作区复查） ═══════════ -->
+      <section id="s6">
+        <div class="sec-head"><span class="num">06</span><h2>质量证据（全部可在工作区复查）</h2></div>
+<div class="table-wrap mid">
+<table>
+<thead>
+<tr>
+<th>证据</th>
+<th>位置</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基础验证报告</td>
+<td><code>qa/verification.json</code></td>
+<td><strong>PASS</strong>：packageSafety、assets（无资源文件，全部代码绘制）、player（桌面
++ 手机两视口，12 步全部命中）三套件全过；build digest
+<code>sha256:65d4894f…</code></td>
+</tr>
+<tr>
+<td>玩家回放截图</td>
+<td><code>qa/shots/</code>（<code>player-desktop-*</code>、<code>player-phone-*</code>）</td>
+<td>开场 → 五关 → 结算 → 重开，桌面 1280×800 与手机 390×844 各一遍</td>
+</tr>
+<tr>
+<td>离线单文件导出回执</td>
+<td><code>qa/sessions/classroom-oCpCs5/student.html.receipt.json</code></td>
+<td>114,636 字节，sha256 <code>4b4bca12…</code>；Chromium 159 桌面
+1280×800 与手机 390×844 实测</td>
+</tr>
+<tr>
+<td>离线导出的关键截图</td>
+<td><code>qa/sessions/classroom-oCpCs5/*.png</code></td>
+<td>桌面 / 手机 × 开场 / 首步 / 结算</td>
+</tr>
+<tr>
+<td>离线回放路线</td>
+<td><code>qa/offline-route.json</code></td>
+<td>首步 → 通关 → 重开操作见证</td>
+</tr>
+<tr>
+<td>引导流程状态</td>
+<td><code>production/flow.json</code></td>
+<td>Guided 两轮：① 创建可玩版本 ✓ ② 验证 ✓ ③ 交付 ✓（第 2
+轮为题述斯瓦尔巴群岛的修订）</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>尚未验证（逐字引自 <code>qa/verification.json</code> 的
+notVerified）</strong>：</p>
+<blockquote>
+<p><strong>尚未验证</strong><br>基础质量只验证包安全、许可与可玩路径。未进行人工或独立体验评审，未认证智能体、训练、确定性、环境、教学、音频或高级
+Harness
+能力。其他能力需另行实测，未测不授标；本报告不证明原创玩法、美术偏好、真人学习效果或长时间游玩质量。</p>
+</blockquote>
+<p>另：<code>qualifications.review</code> 为
+PENDING（未记录个人试玩批准），知识出处支持状态为
+<code>pending</code>（待独立复核）。</p>
+      </section>
+
+      <!-- ═══════════ 07 老师怎么把它用进课堂 ═══════════ -->
+      <section id="s7">
+        <div class="sec-head"><span class="num">07</span><h2>老师怎么把它用进课堂</h2></div>
+<h3><span class="h3no">6.1</span>最简方式：发一个文件</h3>
+<p>把
+<strong><code>graticule-quest/offline/graticule-quest.html</code></strong>（112
+KB，单文件，内嵌全部 HTML / CSS / JS）复制到 U
+盘、班级群或校园网盘，学生双击用 Chrome / Edge
+打开即可；<strong>无需安装、无需联网、无外部请求</strong>。手机浏览器同样可玩（已按
+390×844 验证）。文件与课堂交付物
+<code>qa/sessions/classroom-oCpCs5/student.html</code> 的 sha256
+完全一致（<code>4b4bca12fb9c…</code>）。</p>
+<p>在线试玩版：<a href="/games/graticule-quest">智教云站 ·
+/games/graticule-quest</a>（在离线单文件基础上加了返回链接与访问统计脚本）。</p>
+<h3><span class="h3no">6.2</span>五个任务对应的课堂讲解点</h3>
+<ul class="plain">
+<li><strong>任务一</strong>：45°S、150°W
+怎么找？先读纬度定南北（图的下方），再读经度定东西（本初子午线以西、180°
+经线以东）。乙、丙分别演示「经度反了」「南北反了」。</li>
+<li><strong>任务二</strong>：东西半球不是 0° 和 180°！伦敦 0.1°W
+却在东半球——因为分界是 20°W 和 160°E。</li>
+<li><strong>任务三</strong>：北极圈 66.5°N
+以北才是北寒带；北京在北温带（中纬度）、雅加达在热带（低纬度）。</li>
+<li><strong>任务四</strong>：东南 = 纬度更低（向南）+
+经度更大（向东）；乙在北面所以是东北，丙在西面所以是西南。</li>
+<li><strong>任务五</strong>：地球自西向东自转，东早西晚；经度每 15° 约 1
+小时，东京比开罗早约 7 小时、比纽约早约 14 小时。</li>
+</ul>
+<h3><span class="h3no">6.3</span>一节 12 分钟的课堂脚本（建议）</h3>
+<ol class="steps">
+<li><strong>导入（2 分钟）</strong>：只看地图不点开始，让学生说出
+45°S、150°W 的经纬线交点在哪；不公布答案。</li>
+<li><strong>独立闯关（4
+分钟）</strong>：学生自己玩五关。错不是失败而是教学点——反馈会告诉他们「你点的地方实际是什么经纬度、差了多少度」。</li>
+<li><strong>错题讲评（4
+分钟）</strong>：投屏重放高频错误（伦敦判成西半球、把东北当东南、纽约比东京早），带学生用「①读纬度定南北
+②读经度定东西 ③经纬线交点定位置」三步法复述。</li>
+<li><strong>3D 揭晓与复盘（2
+分钟）</strong>：展示结算页的三维地球仪（可拖动旋转），对照 10
+张知识卡；拖动地球仪观察经纬网在球面上如何合拢成弧线。</li>
+<li><strong>可选扩展</strong>：让学生用「东京 1 月 1 日 0
+点」推算开罗、纽约的当地时间；或用 15°
+间隔在空白经纬网上给五座城市定位。</li>
+</ol>
+      </section>
+
+      <!-- ═══════════ 08 想再做一款：可复制的做法 ═══════════ -->
+      <section id="s8">
+        <div class="sec-head"><span class="num">08</span><h2>想再做一款：可复制的做法</h2></div>
+<p>本次制作与前一作《等高线救援队》走的是同一条 Guided
+引导流水线，命令一致：</p>
+<pre class="bash"><code>cd Game-Anything
+node harness/cli/ga.mjs start ../my-game &quot;&lt;一句话需求&gt;&quot; --mode guided   # ① 建项目、定流程
+node harness/cli/ga.mjs next ../my-game                               # 看当前阶段与待办
+GA_CHROMIUM_CHANNEL=chrome node harness/cli/ga.mjs verify ../my-game --profile portfolio --level basic   # ② 验证
+GA_CHROMIUM_CHANNEL=chrome node harness/cli/ga.mjs next ../my-game --classroom-export html               # ③ 导出课堂单文件并登记
+node harness/cli/ga.mjs serve ../my-game                              # 预览</code></pre>
+<p>经验提示（两次制作都适用）：</p>
+<ul class="plain">
+<li>把「知识规则」写进
+<code>design/knowledge.json</code>，并在代码里用真实模型判定（<code>graticule.js</code>
+的
+<code>hemisphere / latBand / climateZone / direction / timezoneOf</code>），而不是预先写死正确答案；</li>
+<li>把「玩家操作」写进 <code>ga.json</code> 的
+<code>play.steps</code>，<code>ga verify</code>
+才能自动在桌面和手机上跑通全流程；</li>
+<li>示意底图要经得起学生「挑刺」：这次就是因为「朗伊尔城看起来在海里」的反馈，补画了斯瓦尔巴群岛；</li>
+<li>先写完 <code>RUN.md</code> 再验证；改完必须重跑
+<code>ga verify</code> 并重新导出 HTML，否则交付物与报告不一致。</li>
+</ul>
+      </section>
+
+      <!-- ═══════════ 09 局限与提醒 ═══════════ -->
+      <section id="s9">
+        <div class="sec-head"><span class="num">09</span><h2>局限与提醒</h2></div>
+<ol class="steps">
+<li><strong>基础验证 ≠
+教学有效</strong>。<code>ga verify --level basic</code>
+只证明「包安全、许可齐、能玩、能重开、两视口正常」；学习效果需要真人对照研究，本项目没有做、也没有任何此类主张。</li>
+<li><strong>知识出处待独立复核</strong>。<code>design/knowledge.json</code>
+的 10
+条规则引用人教版七上《地球和地球仪》《地球的运动》，每条常见误判的来源都标了
+<code>(hypothesised)</code>；正式进课堂前建议由教研组核对教材版本与表述。</li>
+<li><strong>海岸线是教学示意轮廓</strong>（19 块大陆 /
+岛屿多边形），不是精确测绘数据；城市坐标为真实经纬度取一位小数。地图用等距圆柱式线性映射，不代表真实投影的面积
+/ 角度变形。</li>
+<li><strong>时区是理论时区</strong>：每 15° 一个时区、UTC
+偏移取整，不考虑夏令时、国界时区与日期变更线的实际弯曲；任务五只比较地方时刻的先后。</li>
+<li><strong>只提供简体中文</strong>，无音频；未跑高级检查（<code>groundTruth / mastery / dominance</code>
+等），未主张，<code>review</code> 仍为 PENDING。</li>
+</ol>
+      </section>
+
+      <!-- ═══════════ 10 文件清单 ═══════════ -->
+      <section id="s10">
+        <div class="sec-head"><span class="num">10</span><h2>文件清单</h2></div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>文件 / 目录</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>graticule-quest/offline/graticule-quest.html</code></td>
+<td><strong>课堂单文件成品</strong>（114,636
+字节，双击即玩，断网可用）</td>
+</tr>
+<tr>
+<td><code>graticule-quest/RUN.md</code></td>
+<td>游戏运行说明、玩法、经纬度模型与文件结构</td>
+</tr>
+<tr>
+<td><code>graticule-quest/requirements.json</code></td>
+<td>冻结的需求与需求追踪（R1–R9，含第 2 轮修订）</td>
+</tr>
+<tr>
+<td><code>graticule-quest/design/knowledge.json</code></td>
+<td>10 条知识规则 K1–K10、误判、出处与验证方式</td>
+</tr>
+<tr>
+<td><code>graticule-quest/design/art.md</code> ·
+<code>design/palette.json</code></td>
+<td>美术设定（海图式纸面）与调色板</td>
+</tr>
+<tr>
+<td><code>graticule-quest/game/graticule.js</code></td>
+<td>纯经纬度模型：坐标、半球、纬度带、五带、方向、时区、距离</td>
+</tr>
+<tr>
+<td><code>graticule-quest/game/game.js</code></td>
+<td>地图绘制、任务状态机、标记交互、三维地球仪</td>
+</tr>
+<tr>
+<td><code>graticule-quest/game/world.js</code></td>
+<td>示意世界海陆轮廓（19 块多边形）</td>
+</tr>
+<tr>
+<td><code>graticule-quest/game/style.css</code> ·
+<code>game/index.html</code></td>
+<td>样式与页面结构</td>
+</tr>
+<tr>
+<td><code>graticule-quest/qa/verification.json</code></td>
+<td>基础验证报告（PASS，含未验证声明）</td>
+</tr>
+<tr>
+<td><code>graticule-quest/qa/shots/</code></td>
+<td>验证截图（桌面 / 手机）</td>
+</tr>
+<tr>
+<td><code>graticule-quest/qa/sessions/classroom-oCpCs5/student.html</code>
+· <code>回执</code></td>
+<td>正式登记的课堂交付物与导出回执</td>
+</tr>
+<tr>
+<td><code>graticule-quest/production/flow.json</code></td>
+<td>引导流程状态与交付记录</td>
+</tr>
+</tbody>
+</table>
+</div>
+      </section>
+
+      <!-- ═══════════ 11 参考来源 ═══════════ -->
+      <section id="s11">
+        <div class="sec-head"><span class="num">11</span><h2>参考来源</h2></div>
+<ul class="plain">
+<li><a href="https://github.com/HKUDS/Game-Anything">HKUDS/Game-Anything
+· GitHub</a> — 制作框架（MIT）</li>
+<li><a href="/reports/game-anything">Game-Anything
+研究报告：港大开源「把知识变成游戏」框架</a> —
+智教云站（框架研究与上一作《等高线救援队》）</li>
+<li>人民教育出版社《义务教育教科书·地理》七年级上册，第一章第一节「地球和地球仪」、第二节「地球的运动」</li>
+</ul>
+        <div class="colophon">
+          <div class="k">COLOPHON</div>
+          <p>验证方式：本机 Game-Anything（<code>ga</code> 命令行）→ <code>ga verify --profile portfolio --level basic</code> → <code>ga export / ga next --classroom-export html</code> 导出离线单文件并归档回执。</p>
+          <p>测试环境：Chromium 159.0.8154.113 · 桌面 1280×800 与手机 390×844 · zh-CN。报告日期：2027-01-02。</p>
+          <p>本报告所述数值均来自 <code>design/knowledge.json</code>、<code>qa/verification.json</code> 与交付回执；教材出处细节待独立复核。</p>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+</div>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

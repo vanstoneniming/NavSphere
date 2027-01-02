@@ -46,6 +46,14 @@ const nextConfig = {
         destination: '/games/contour-quest.html'
       },
       {
+        source: '/reports/graticule-quest',
+        destination: '/reports/graticule-quest.html'
+      },
+      {
+        source: '/games/graticule-quest',
+        destination: '/games/graticule-quest.html'
+      },
+      {
         source: '/api/auth/:path*',
         destination: '/api/auth/:path*'
       },
