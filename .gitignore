@@ -62,3 +62,7 @@ workers/mineru-portal/test/tmp/
 
 # Claude Code 本地配置
 /.claude/
+
+# 一次性导入导出，不属于源码
+uumit-skill-publish.json
+老李的收藏夹.html

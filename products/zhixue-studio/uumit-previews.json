@@ -1,0 +1,68 @@
+[
+  {
+    "name": "课程视频加工｜转写·字幕·切片·题库",
+    "id": "6d7213ee-48c7-4dd1-8f75-c69968fc99db",
+    "cover_url": "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/0512f8b1d3434a13.png",
+    "preview_urls": [
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/d41d46ffc6f24298.png",
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/b7d60f872a924d64.png"
+    ],
+    "images": [
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/0512f8b1d3434a13.png",
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/d41d46ffc6f24298.png",
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/b7d60f872a924d64.png"
+    ],
+    "cover_image_url": "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/0512f8b1d3434a13.png",
+    "preview_images": [
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/0512f8b1d3434a13.png",
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/d41d46ffc6f24298.png",
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/b7d60f872a924d64.png"
+    ],
+    "status": "active",
+    "audit_status": "approved"
+  },
+  {
+    "name": "教辅扫描件转 Word + 投屏 PPT",
+    "id": "e4b76eba-5448-43ad-a29c-c24942c145dd",
+    "cover_url": "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/82ff61aaf9cb4150.png",
+    "preview_urls": [
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/807a18e602884e26.png",
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/7d8b789b3c5e4dc7.png"
+    ],
+    "images": [
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/82ff61aaf9cb4150.png",
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/807a18e602884e26.png",
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/7d8b789b3c5e4dc7.png"
+    ],
+    "cover_image_url": "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/82ff61aaf9cb4150.png",
+    "preview_images": [
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/82ff61aaf9cb4150.png",
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/807a18e602884e26.png",
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/7d8b789b3c5e4dc7.png"
+    ],
+    "status": "active",
+    "audit_status": "approved"
+  },
+  {
+    "name": "试题加工｜录入·结构化·清洗·Excel/JSON",
+    "id": "878f5eea-6c00-41f9-954b-1b4c6afea820",
+    "cover_url": "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/d4c13a4ba3ca4ab7.png",
+    "preview_urls": [
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/cc5d619e9e0440a1.png",
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/ff3f17dfc3344bea.png"
+    ],
+    "images": [
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/d4c13a4ba3ca4ab7.png",
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/cc5d619e9e0440a1.png",
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/ff3f17dfc3344bea.png"
+    ],
+    "cover_image_url": "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/d4c13a4ba3ca4ab7.png",
+    "preview_images": [
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/d4c13a4ba3ca4ab7.png",
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/cc5d619e9e0440a1.png",
+      "https://oss.uumit.com/uumit-service/prod/attachments/2026/11/21/ff3f17dfc3344bea.png"
+    ],
+    "status": "active",
+    "audit_status": "approved"
+  }
+]
